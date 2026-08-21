@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Ultra-clean internet speed test benchmark with real-time streaming and precision metrics.">
+  <meta name="theme-color" content="#09090b">
+  <meta name="author" content="Antigravity">
+  
+  <title>SpeedTest — Clean Precision Benchmark</title>
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2309090b' stroke='%238B1E2D' stroke-width='4'/%3E%3Cpath d='M25 75 A 35 35 0 1 1 75 75' fill='none' stroke='%23E63946' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23F4D35E'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-card">
+    <!-- Top Navigation Bar -->
+    <nav class="app-nav">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        SpeedTest
+      </div>
+      
+      <div class="nav-controls">
+        <div class="server-pill">
+          <select id="server-select" class="server-select" aria-label="Select Test Server">
+            <option value="cloudflare" selected>Cloudflare Edge</option>
+            <option value="local">Local Node (3001)</option>
+          </select>
+        </div>
+
+        <div class="dev-top-badge">
+          <span class="dev-tag">BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
+          <div class="dev-mini-links">
+            <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub">GH</a>
+            <span class="sep">/</span>
+            <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn">IN</a>
+            <span class="sep">/</span>
+            <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram">IG</a>
+            <span class="sep">/</span>
+            <a href="mailto:ayaz.athar.44@gmail.com" title="Email">✉</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Top Metrics Summary Cards -->
+    <section class="metrics-row">
+      <!-- Download Box -->
+      <div class="metric-box" id="stat-download">
+        <div class="metric-box-title">
+          <span class="icon-tag down">↓</span> Download
+        </div>
+        <div class="metric-box-val-wrap">
+          <span class="metric-box-val" id="download-value">—</span>
+          <span class="unit-label">Mbps</span>
+        </div>
+      </div>
+
+      <!-- Upload Box -->
+      <div class="metric-box" id="stat-upload">
+        <div class="metric-box-title">
+          <span class="icon-tag up">↑</span> Upload
+        </div>
+        <div class="metric-box-val-wrap">
+          <span class="metric-box-val" id="upload-value">—</span>
+          <span class="unit-label">Mbps</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-metrics Row (Ping & Status) -->
+    <section class="sub-bar">
+      <div class="ping-item" id="stat-ping">
+        <span class="ping-label">Latency</span>
+        <span class="ping-num"><span id="ping-value">—</span> <span class="unit-label">ms</span></span>
+      </div>
+      <div class="status-badge">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="terminal-status">Ready</span>
+      </div>
+    </section>
+
+    <!-- Alert / Error Banner -->
+    <div id="terminal-alert" class="alert-banner hidden" role="alert">
+      <span id="alert-message">Unable to connect to the test server.</span>
+      <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <!-- Circular Speedometer Gauge -->
+    <div class="gauge-container">
+      <svg class="gauge-svg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <!-- Clean Smooth Gradient -->
+          <linearGradient id="speedGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#457B9D" />
+            <stop offset="35%" stop-color="#F4D35E" />
+            <stop offset="70%" stop-color="#E63946" />
+            <stop offset="100%" stop-color="#8B1E2D" />
+          </linearGradient>
+
+          <!-- Needle Gradient -->
+          <linearGradient id="needleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#2a2430" />
+            <stop offset="60%" stop-color="#F4D35E" />
+            <stop offset="100%" stop-color="#ffffff" />
+          </linearGradient>
+
+          <!-- Subtle Radial Inner Glow -->
+          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(244, 211, 94, 0.05)" />
+            <stop offset="100%" stop-color="transparent" />
+          </radialGradient>
+        </defs>
+
+        <!-- Center Inner Glow Background -->
+        <circle cx="150" cy="140" r="95" fill="url(#centerGlow)" />
+
+        <!-- 270-degree Background Track (Radius 98, stroke-width 18) -->
+        <path 
+          d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
+          fill="none" 
+          stroke="#1b1a23" 
+          stroke-width="18" 
+          stroke-linecap="round" 
+        />
+
+        <!-- Active Filled Progress Arc -->
+        <path 
+          id="gauge-progress-arc"
+          d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
+          fill="none" 
+          stroke="url(#speedGradient)" 
+          stroke-width="18" 
+          stroke-linecap="round" 
+          stroke-dasharray="461.8" 
+          stroke-dashoffset="461.8"
+        />
+
+        <!-- Scale Numbers (Positioned around Radius 72 inside the arc) -->
+        <g class="scale-labels" text-anchor="middle" dominant-baseline="central">
+          <text x="96" y="194">0</text>
+          <text x="82" y="158">5</text>
+          <text x="82" y="122">10</text>
+          <text x="115" y="79">50</text>
+          <text x="150" y="70">100</text>
+          <text x="195" y="86">250</text>
+          <text x="218" y="122">500</text>
+          <text x="218" y="158">750</text>
+          <text x="204" y="194">1000</text>
+        </g>
+
+        <!-- Tapered Needle (Rotating around exact center 150, 140) -->
+        <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 150 140)">
+          <polygon points="144,140 148.5,46 151.5,46 156,140" fill="url(#needleGradient)" opacity="0.9" />
+          <circle cx="150" cy="140" r="14" fill="#121118" stroke="#F4D35E" stroke-width="2.2" />
+          <circle cx="150" cy="140" r="4.5" fill="#F4D35E" />
+        </g>
+      </svg>
+
+      <!-- Center-Bottom Digital Readout (Clean & Perfectly Proportioned) -->
+      <div class="gauge-readout">
+        <div id="speed-number" class="speed-number">0.00</div>
+        <div class="speed-unit">
+          <span class="unit-icon" id="unit-icon">↓</span> Mbps
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Action Button -->
+    <button id="run-test-btn" class="main-btn">Start Test</button>
+
+    <!-- History Section -->
+    <section class="history-section">
+      <div class="history-header">
+        <div class="history-title">Recent Tests</div>
+        <button id="clear-history-btn" class="clear-btn" title="Clear History">Clear</button>
+      </div>
+      <div class="history-table-wrapper">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th class="th-time">Time</th>
+              <th class="th-node">Node</th>
+              <th class="th-num">Ping</th>
+              <th class="th-num">Down</th>
+              <th class="th-num">Up</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <!-- Populated via script.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dev-info">
+    <div class="dev-info-inner">
+      <span class="dev-tag">&gt; BUILT_BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
+      <div class="dev-links">
+        <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <span class="sep">/</span>
+        <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        <span class="sep">/</span>
+        <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <span class="sep">/</span>
+        <a href="mailto:ayaz.athar.44@gmail.com">EMAIL</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
