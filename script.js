@@ -81,25 +81,15 @@ function initThemeMode() {
   if (savedTheme) {
     applyThemeMode(savedTheme);
   } else {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyThemeMode(prefersDark ? 'dark' : 'light');
+    applyThemeMode('light');
   }
 
   const toggleBtn = document.getElementById('theme-toggle-btn');
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'dark' ? 'light' : 'dark';
       applyThemeMode(next);
-    });
-  }
-
-  // Listen for system theme changes if user has not set a manual preference
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-        applyThemeMode(e.matches ? 'dark' : 'light');
-      }
     });
   }
 }
@@ -108,14 +98,14 @@ function applyThemeMode(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   localStorage.setItem(THEME_STORAGE_KEY, theme);
 
-  const icon = document.querySelector('.theme-icon');
-  if (icon) {
-    icon.textContent = theme === 'dark' ? '🌙' : '☀️';
+  const switchBtn = document.getElementById('theme-toggle-btn');
+  if (switchBtn) {
+    switchBtn.setAttribute('aria-checked', theme === 'dark' ? 'true' : 'false');
   }
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f7');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#0f0f10' : '#F1DEC4');
   }
 }
 
@@ -541,6 +531,7 @@ async function runSpeedTest() {
   if (downloadValEl) downloadValEl.textContent = '—';
   if (uploadValEl) uploadValEl.textContent = '—';
   updateGauge(0, 'down', false);
+  ['rating-streaming', 'rating-gaming', 'rating-video-chat', 'rating-browsing'].forEach(id => setRatingDots(id, 0));
 
   let pingResult = { ping: 0, jitter: 0 };
   let downloadResult = 0;
@@ -628,6 +619,9 @@ async function runSpeedTest() {
     if (sysStatus) sysStatus.textContent = 'Ready';
     if (statusDot) statusDot.classList.remove('active');
 
+    // Update Use-Case rating dots
+    updateUseCaseRatings(downloadResult, uploadResult, pingResult.ping, pingResult.jitter);
+
   } catch (err) {
     console.error('Speed test error:', err);
     showError(err.message || 'Benchmark error occurred.');
@@ -645,21 +639,147 @@ async function runSpeedTest() {
 }
 
 /**
- * Updates the 2-column connection info display.
+ * Updates the 5-dot rating indicators for each use-case card based on benchmark scores.
+ */
+function updateUseCaseRatings(downloadMbps, uploadMbps, pingMs, jitterMs) {
+  // Streaming: heavily based on download speed (4K > 25 Mbps)
+  let streamingRating = 1;
+  if (downloadMbps >= 50) streamingRating = 5;
+  else if (downloadMbps >= 25) streamingRating = 4;
+  else if (downloadMbps >= 10) streamingRating = 3;
+  else if (downloadMbps >= 3) streamingRating = 2;
+
+  // Gaming: heavily based on low latency (<25ms) and low jitter (<6ms)
+  let gamingRating = 1;
+  if (pingMs <= 25 && jitterMs <= 6) gamingRating = 5;
+  else if (pingMs <= 50 && jitterMs <= 15) gamingRating = 4;
+  else if (pingMs <= 80) gamingRating = 3;
+  else if (pingMs <= 130) gamingRating = 2;
+
+  // Video Chat: needs balanced upload (>10 Mbps) & decent ping (<60ms)
+  let videoChatRating = 1;
+  if (uploadMbps >= 12 && pingMs <= 45) videoChatRating = 5;
+  else if (uploadMbps >= 5 && pingMs <= 75) videoChatRating = 4;
+  else if (uploadMbps >= 2 && pingMs <= 110) videoChatRating = 3;
+  else if (uploadMbps >= 0.8) videoChatRating = 2;
+
+  // Browsing: general responsiveness & download (>15 Mbps, <60ms ping)
+  let browsingRating = 1;
+  if (downloadMbps >= 20 && pingMs <= 45) browsingRating = 5;
+  else if (downloadMbps >= 8 && pingMs <= 80) browsingRating = 4;
+  else if (downloadMbps >= 3) browsingRating = 3;
+  else if (downloadMbps >= 0.5) browsingRating = 2;
+
+  setRatingDots('rating-streaming', streamingRating);
+  setRatingDots('rating-gaming', gamingRating);
+  setRatingDots('rating-video-chat', videoChatRating);
+  setRatingDots('rating-browsing', browsingRating);
+}
+
+function setRatingDots(cardId, rating) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+  const dotsWrap = card.querySelector('.rating-dots');
+  if (!dotsWrap) return;
+  dotsWrap.setAttribute('data-rating', rating);
+  const dots = dotsWrap.querySelectorAll('.rating-dot');
+  dots.forEach((dot, index) => {
+    if (index < rating) {
+      setTimeout(() => dot.classList.add('filled'), index * 65);
+    } else {
+      dot.classList.remove('filled');
+    }
+  });
+}
+
+function showTestView() {
+  const idleView = document.getElementById('idle-view');
+  const testView = document.getElementById('test-view');
+  if (idleView) idleView.classList.add('hidden');
+  if (testView) testView.classList.remove('hidden');
+}
+
+function showIdleView() {
+  const idleView = document.getElementById('idle-view');
+  const testView = document.getElementById('test-view');
+  if (testView) testView.classList.add('hidden');
+  if (idleView) idleView.classList.remove('hidden');
+}
+
+/**
+ * Updates the connection info display in both idle view and test view.
  */
 function updateConnectionInfo(server) {
-  const serverEl = document.getElementById('info-server-val');
-  const protocolEl = document.getElementById('info-protocol-val');
-  if (serverEl) {
-    serverEl.textContent = server.id === 'local' 
-      ? 'Localhost Node (Port 3001)' 
-      : 'Cloudflare Edge (Multi-CDN)';
+  const ispEl = document.getElementById('conn-isp-val');
+  const locEl = document.getElementById('conn-location-val');
+  const testIspEl = document.getElementById('test-conn-isp-val');
+  const testLocEl = document.getElementById('test-conn-location-val');
+
+  const isLocal = server.id === 'local';
+  const ispText = isLocal ? 'Localhost Node' : 'Cloudflare CDN';
+  const locText = isLocal ? 'Local Server (127.0.0.1)' : 'Global Edge (Auto)';
+
+  if (ispEl) ispEl.textContent = ispText;
+  if (locEl) locEl.textContent = locText;
+  if (testIspEl) testIspEl.textContent = ispText;
+  if (testLocEl) testLocEl.textContent = locText;
+}
+
+/**
+ * Sets up the 5-star interactive rating widget with hover previews and local selection.
+ */
+function initStarRating() {
+  const ratingWidget = document.getElementById('star-rating');
+  const feedbackEl = document.getElementById('rating-feedback');
+  if (!ratingWidget) return;
+
+  const stars = ratingWidget.querySelectorAll('.star-btn');
+  const labels = {
+    1: '1/5 — Poor',
+    2: '2/5 — Fair',
+    3: '3/5 — Good',
+    4: '4/5 — Very Good',
+    5: '5/5 — Excellent!'
+  };
+
+  let currentRating = 0;
+
+  function renderStars(rating, isHover = false) {
+    stars.forEach(star => {
+      const val = parseInt(star.getAttribute('data-value'), 10);
+      if (val <= rating) {
+        star.classList.add(isHover ? 'hovered' : 'selected');
+      } else {
+        star.classList.remove(isHover ? 'hovered' : 'selected');
+      }
+    });
   }
-  if (protocolEl) {
-    protocolEl.textContent = server.id === 'local'
-      ? 'HTTP/1.1 REST Chunked'
-      : 'HTTPS / Streams API';
-  }
+
+  stars.forEach(star => {
+    const val = parseInt(star.getAttribute('data-value'), 10);
+
+    star.addEventListener('mouseenter', () => {
+      renderStars(val, true);
+      if (feedbackEl) feedbackEl.textContent = labels[val];
+    });
+
+    star.addEventListener('click', () => {
+      currentRating = val;
+      renderStars(currentRating, false);
+      if (feedbackEl) {
+        feedbackEl.textContent = labels[val] + ' (Saved)';
+        triggerLockIn(feedbackEl);
+      }
+    });
+  });
+
+  ratingWidget.addEventListener('mouseleave', () => {
+    stars.forEach(s => s.classList.remove('hovered'));
+    renderStars(currentRating, false);
+    if (feedbackEl) {
+      feedbackEl.textContent = currentRating ? labels[currentRating] : 'Tap to rate';
+    }
+  });
 }
 
 /* ==========================================================================
@@ -671,6 +791,48 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGauge(0, 'down');
   renderHistoryTable();
   updateConnectionInfo(getActiveServer());
+  initStarRating();
+
+  // GO Button on centerpiece dial
+  const goBtn = document.getElementById('go-btn');
+  if (goBtn) {
+    goBtn.addEventListener('click', () => {
+      showTestView();
+      runSpeedTest();
+    });
+  }
+
+  // Back to home button
+  const backHomeBtn = document.getElementById('back-home-btn');
+  if (backHomeBtn) {
+    backHomeBtn.addEventListener('click', showIdleView);
+  }
+
+  // Change server text links
+  const changeServerLinks = [
+    document.getElementById('change-server-link'),
+    document.getElementById('test-change-server-link')
+  ];
+  changeServerLinks.forEach(link => {
+    if (link) {
+      link.addEventListener('click', () => {
+        const serverSelect = document.getElementById('server-select');
+        if (serverSelect) {
+          serverSelect.value = serverSelect.value === 'cloudflare' ? 'local' : 'cloudflare';
+          updateConnectionInfo(getActiveServer());
+        }
+      });
+    }
+  });
+
+  // Mode toggle pills
+  const modePills = document.querySelectorAll('.mode-pill');
+  modePills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      modePills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+    });
+  });
 
   const serverSelect = document.getElementById('server-select');
   if (serverSelect) {

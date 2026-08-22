@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Ultra-clean internet speed test benchmark with real-time streaming and precision metrics.">
-  <meta name="theme-color" content="#09090b">
+  <meta name="theme-color" content="#F1DEC4">
   <meta name="author" content="Antigravity">
   
   <title>SpeedTest — Clean Precision Benchmark</title>
 
   <!-- SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2309090b' stroke='%238B1E2D' stroke-width='4'/%3E%3Cpath d='M25 75 A 35 35 0 1 1 75 75' fill='none' stroke='%23E63946' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23F4D35E'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23F1DEC4' stroke='%23BD4444' stroke-width='4'/%3E%3Cpath d='M25 75 A 35 35 0 1 1 75 75' fill='none' stroke='%2373976A' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23BD4444'/%3E%3C/svg%3E">
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="style.css?v=3.3">
 </head>
 <body>
 
@@ -30,8 +30,27 @@
       </div>
       
       <div class="nav-controls">
-        <button id="theme-toggle-btn" class="theme-toggle-pill" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
-          <span class="theme-icon">🌙</span>
+        <button id="theme-toggle-btn" class="apple-switch" title="Toggle Light/Dark Mode" aria-label="Toggle Theme" role="switch" aria-checked="false">
+          <span class="switch-track">
+            <span class="switch-thumb">
+              <!-- Sun Icon (Light Mode) -->
+              <svg class="switch-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <!-- Moon Crescent Icon (Dark Mode) -->
+              <svg class="switch-icon icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </span>
+          </span>
         </button>
 
         <div class="server-pill">
@@ -73,140 +92,196 @@
       </div>
     </nav>
 
-    <!-- Top Metrics Summary Cards (DOWNLOAD & UPLOAD) -->
-    <section class="metrics-row">
-      <!-- Download Box -->
-      <div class="metric-box" id="stat-download">
-        <div class="metric-box-title">
-          <span class="icon-tag down">↓</span> Download
-        </div>
-        <div class="metric-box-val-wrap">
-          <span class="metric-box-val" id="download-value">—</span>
-          <span class="unit-label">Mbps</span>
-        </div>
+    <!-- 2. Thin Horizontal Accent Line -->
+    <div class="header-accent-line"></div>
+
+    <!-- 3. Idle View (Default state before testing starts) -->
+    <section class="idle-view" id="idle-view">
+      <!-- Centerpiece: Large Circular "GO" Button/Dial -->
+      <div class="go-dial-wrapper">
+        <button id="go-btn" class="go-circle-btn" aria-label="Start Speed Test">
+          <span class="go-ring-glow"></span>
+          <span class="go-text">GO</span>
+        </button>
       </div>
 
-      <!-- Upload Box -->
-      <div class="metric-box" id="stat-upload">
-        <div class="metric-box-title">
-          <span class="icon-tag up">↑</span> Upload
+      <!-- 4. Connection Info in a Horizontal Row -->
+      <div class="connection-quick-info">
+        <div class="conn-item">
+          <span class="conn-icon">🏢</span>
+          <span class="conn-label">ISP:</span>
+          <span class="conn-val" id="conn-isp-val">Cloudflare CDN</span>
         </div>
-        <div class="metric-box-val-wrap">
-          <span class="metric-box-val" id="upload-value">—</span>
-          <span class="unit-label">Mbps</span>
+        <span class="conn-divider">•</span>
+        <div class="conn-item">
+          <span class="conn-icon">📍</span>
+          <span class="conn-label">Location:</span>
+          <span class="conn-val" id="conn-location-val">Global Edge (Auto)</span>
         </div>
+        <span class="conn-divider">•</span>
+        <button type="button" id="change-server-link" class="change-server-link">Change Server</button>
+      </div>
+
+      <!-- 5. Row of 2 Toggle Options (Connection Modes) -->
+      <div class="mode-toggles-row">
+        <button type="button" class="mode-pill active" id="mode-multi" data-mode="multi">
+          <span class="mode-dot"></span> Multi-Stream
+        </button>
+        <button type="button" class="mode-pill" id="mode-single" data-mode="single">
+          <span class="mode-dot"></span> Single-Stream
+        </button>
       </div>
     </section>
 
-    <!-- Compact Sub-metrics Row (Ping, Jitter & Status) -->
-    <section class="sub-bar compact-stats-bar">
-      <div class="stat-pill-item" id="stat-ping">
-        <span class="stat-pill-icon ping-icon">⟷</span>
-        <span class="stat-pill-label">Ping</span>
-        <span class="stat-pill-val"><span id="ping-value">—</span> <span class="unit-mini">ms</span></span>
+    <!-- Active Testing & Results View (Revealed with smooth 300ms fade/slide when testing starts) -->
+    <section class="test-view hidden" id="test-view">
+      <!-- 1. Top: Two Phase Tabs (DOWNLOAD Mbps & UPLOAD Mbps) with Animated Underline -->
+      <section class="phases-tabs-row">
+        <div class="phase-tab" id="stat-download">
+          <div class="phase-tab-header">
+            <span class="phase-icon down">↓</span>
+            <span class="phase-title">DOWNLOAD</span>
+          </div>
+          <div class="phase-tab-val-wrap">
+            <span class="phase-tab-val" id="download-value">—</span>
+            <span class="phase-unit">Mbps</span>
+          </div>
+          <div class="phase-underline"></div>
+        </div>
+
+        <div class="phase-tab" id="stat-upload">
+          <div class="phase-tab-header">
+            <span class="phase-icon up">↑</span>
+            <span class="phase-title">UPLOAD</span>
+          </div>
+          <div class="phase-tab-val-wrap">
+            <span class="phase-tab-val" id="upload-value">—</span>
+            <span class="phase-unit">Mbps</span>
+          </div>
+          <div class="phase-underline"></div>
+        </div>
+      </section>
+
+      <!-- 2. Compact Single-Row Telemetry Strip (Ping, Jitter, Loss, Status) -->
+      <section class="telemetry-strip">
+        <div class="telemetry-item" id="stat-ping">
+          <span class="tele-circle-icon ping-bg">⟷</span>
+          <span class="tele-label">Ping</span>
+          <span class="tele-val"><span id="ping-value">—</span> <span class="tele-unit">ms</span></span>
+        </div>
+
+        <div class="telemetry-divider"></div>
+
+        <div class="telemetry-item" id="stat-jitter">
+          <span class="tele-circle-icon jitter-bg">〰</span>
+          <span class="tele-label">Jitter</span>
+          <span class="tele-val"><span id="jitter-value">—</span> <span class="tele-unit">ms</span></span>
+        </div>
+
+        <div class="telemetry-divider"></div>
+
+        <div class="telemetry-item" id="stat-loss">
+          <span class="tele-circle-icon loss-bg">✓</span>
+          <span class="tele-label">Loss</span>
+          <span class="tele-val"><span id="loss-value">0</span><span class="tele-unit">%</span></span>
+        </div>
+
+        <div class="telemetry-divider"></div>
+
+        <div class="telemetry-item status-tele" id="stat-status">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="terminal-status" class="status-name">Ready</span>
+        </div>
+      </section>
+
+      <!-- Alert / Error Banner -->
+      <div id="terminal-alert" class="alert-banner hidden" role="alert">
+        <span id="alert-message">Unable to connect to the test server.</span>
+        <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
       </div>
 
-      <div class="stat-pill-item" id="stat-jitter">
-        <span class="stat-pill-icon jitter-icon">〰</span>
-        <span class="stat-pill-label">Jitter</span>
-        <span class="stat-pill-val"><span id="jitter-value">—</span> <span class="unit-mini">ms</span></span>
-      </div>
+      <!-- Circular Speedometer Gauge (Centerpiece) -->
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <!-- Clean Smooth Gradient (Sage Green -> Deep Olive -> Terracotta Red) -->
+            <linearGradient id="speedGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#73976A" />
+              <stop offset="50%" stop-color="#677E61" />
+              <stop offset="100%" stop-color="#BD4444" />
+            </linearGradient>
 
-      <div class="status-badge" id="stat-status">
-        <span class="status-dot" id="status-dot"></span>
-        <span id="terminal-status">Ready</span>
-      </div>
-    </section>
+            <!-- Needle Gradient -->
+            <linearGradient id="needleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#677E61" />
+              <stop offset="60%" stop-color="#BD4444" />
+              <stop offset="100%" stop-color="#a83939" />
+            </linearGradient>
 
-    <!-- Alert / Error Banner -->
-    <div id="terminal-alert" class="alert-banner hidden" role="alert">
-      <span id="alert-message">Unable to connect to the test server.</span>
-      <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
-    </div>
+            <!-- Subtle Radial Inner Glow -->
+            <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#BD4444" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+            </radialGradient>
+          </defs>
 
-    <!-- Circular Speedometer Gauge (Centerpiece) -->
-    <div class="gauge-container">
-      <svg class="gauge-svg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <!-- Clean Smooth Gradient -->
-          <linearGradient id="speedGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#457B9D" />
-            <stop offset="35%" stop-color="#F4D35E" />
-            <stop offset="70%" stop-color="#E63946" />
-            <stop offset="100%" stop-color="#8B1E2D" />
-          </linearGradient>
+          <!-- Center Inner Glow Background -->
+          <circle cx="150" cy="140" r="95" fill="url(#centerGlow)" />
 
-          <!-- Needle Gradient -->
-          <linearGradient id="needleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="var(--surface-hover)" />
-            <stop offset="60%" stop-color="#F4D35E" />
-            <stop offset="100%" stop-color="#ffffff" />
-          </linearGradient>
+          <!-- 270-degree Background Track (Radius 98, stroke-width 18) -->
+          <path 
+            d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
+            fill="none" 
+            class="gauge-track-bg" 
+            stroke-width="18" 
+            stroke-linecap="round" 
+          />
 
-          <!-- Subtle Radial Inner Glow -->
-          <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="var(--border-active)" stop-opacity="0.2" />
-            <stop offset="100%" stop-color="transparent" stop-opacity="0" />
-          </radialGradient>
-        </defs>
+          <!-- Active Filled Progress Arc -->
+          <path 
+            id="gauge-progress-arc"
+            d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
+            fill="none" 
+            stroke="url(#speedGradient)" 
+            stroke-width="18" 
+            stroke-linecap="round" 
+            stroke-dasharray="461.8" 
+            stroke-dashoffset="461.8"
+          />
 
-        <!-- Center Inner Glow Background -->
-        <circle cx="150" cy="140" r="95" fill="url(#centerGlow)" />
+          <!-- Subtle Static Tick Marks -->
+          <g class="gauge-ticks" stroke="#677E61" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
+            <line x1="90.6" y1="199.4" x2="86.4" y2="203.6" />
+            <line x1="66.3" y1="132.7" x2="60.3" y2="132.2" />
+            <line x1="96.0" y1="75.7" x2="92.1" y2="71.1" />
+            <line x1="150.0" y1="56.0" x2="150.0" y2="50.0" />
+            <line x1="209.4" y1="80.6" x2="213.6" y2="76.4" />
+            <line x1="232.7" y1="125.4" x2="238.6" y2="124.4" />
+            <line x1="228.9" y1="168.7" x2="234.6" y2="170.8" />
+            <line x1="209.4" y1="199.4" x2="213.6" y2="203.6" />
+          </g>
 
-        <!-- 270-degree Background Track (Radius 98, stroke-width 18) -->
-        <path 
-          d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
-          fill="none" 
-          class="gauge-track-bg" 
-          stroke-width="18" 
-          stroke-linecap="round" 
-        />
+          <!-- Scale Numbers (Positioned at 0, 10, 50, 100, 250, 500, 750, 1000) -->
+          <g class="scale-labels" text-anchor="middle" dominant-baseline="central">
+            <text x="100" y="190">0</text>
+            <text x="79" y="134">10</text>
+            <text x="104" y="86">50</text>
+            <text x="150" y="69">100</text>
+            <text x="200" y="90">250</text>
+            <text x="220" y="128">500</text>
+            <text x="217" y="164">750</text>
+            <text x="200" y="190">1000</text>
+          </g>
 
-        <!-- Active Filled Progress Arc -->
-        <path 
-          id="gauge-progress-arc"
-          d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
-          fill="none" 
-          stroke="url(#speedGradient)" 
-          stroke-width="18" 
-          stroke-linecap="round" 
-          stroke-dasharray="461.8" 
-          stroke-dashoffset="461.8"
-        />
+          <!-- Tapered Needle (Rotating around exact center 150, 140) -->
+          <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 150 140)">
+            <polygon points="144,140 148.5,46 151.5,46 156,140" fill="url(#needleGradient)" opacity="0.9" />
+            <circle cx="150" cy="140" r="14" class="needle-pivot-outer" stroke="#BD4444" stroke-width="2.2" />
+            <circle cx="150" cy="140" r="4.5" fill="#BD4444" />
+          </g>
+        </svg>
 
-        <!-- Subtle Static Tick Marks (Dim Gold / Accent) -->
-        <g class="gauge-ticks" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
-          <line x1="90.6" y1="199.4" x2="86.4" y2="203.6" />
-          <line x1="66.3" y1="132.7" x2="60.3" y2="132.2" />
-          <line x1="96.0" y1="75.7" x2="92.1" y2="71.1" />
-          <line x1="150.0" y1="56.0" x2="150.0" y2="50.0" />
-          <line x1="209.4" y1="80.6" x2="213.6" y2="76.4" />
-          <line x1="232.7" y1="125.4" x2="238.6" y2="124.4" />
-          <line x1="228.9" y1="168.7" x2="234.6" y2="170.8" />
-          <line x1="209.4" y1="199.4" x2="213.6" y2="203.6" />
-        </g>
-
-        <!-- Scale Numbers (Positioned at 0, 10, 50, 100, 250, 500, 750, 1000) -->
-        <g class="scale-labels" text-anchor="middle" dominant-baseline="central">
-          <text x="100" y="190">0</text>
-          <text x="79" y="134">10</text>
-          <text x="104" y="86">50</text>
-          <text x="150" y="69">100</text>
-          <text x="200" y="90">250</text>
-          <text x="220" y="128">500</text>
-          <text x="217" y="164">750</text>
-          <text x="200" y="190">1000</text>
-        </g>
-
-        <!-- Tapered Needle (Rotating around exact center 150, 140) -->
-        <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 150 140)">
-          <polygon points="144,140 148.5,46 151.5,46 156,140" fill="url(#needleGradient)" opacity="0.9" />
-          <circle cx="150" cy="140" r="14" class="needle-pivot-outer" stroke="#F4D35E" stroke-width="2.2" />
-          <circle cx="150" cy="140" r="4.5" fill="#F4D35E" />
-        </g>
-      </svg>
-
-      <!-- Center-Bottom Digital Readout (Clean & Perfectly Proportioned) -->
+        <!-- Center-Bottom Digital Readout (Clean & Perfectly Proportioned) -->
       <div class="gauge-readout">
         <div id="speed-number" class="speed-number">0.00</div>
         <div class="speed-unit">
@@ -215,20 +290,120 @@
       </div>
     </div>
 
-    <!-- Main Action Button -->
-    <button id="run-test-btn" class="main-btn">Start Test</button>
-
-    <!-- Connection & Test Metadata Info Row (2 Columns) -->
-    <section class="connection-info-row">
-      <div class="info-col">
-        <span class="info-col-label">Server Location</span>
-        <span class="info-col-val" id="info-server-val">Cloudflare Edge (Multi)</span>
+    <!-- 3. Use-Case Rating Cards Row (Streaming, Gaming, Video Chat, Browsing) -->
+    <section class="usecase-cards-row">
+      <div class="usecase-card" id="rating-streaming" title="4K Video Streaming Quality">
+        <div class="usecase-icon-wrap">
+          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="15" x="2" y="4" rx="2"></rect>
+            <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+          </svg>
+        </div>
+        <span class="usecase-name">Streaming</span>
+        <div class="rating-dots" data-rating="0">
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+        </div>
       </div>
-      <div class="info-col right-aligned">
-        <span class="info-col-label">Test Protocol</span>
-        <span class="info-col-val" id="info-protocol-val">HTTPS / Streams API</span>
+
+      <div class="usecase-card" id="rating-gaming" title="Online Gaming & Low Latency">
+        <div class="usecase-icon-wrap">
+          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+            <rect width="20" height="12" x="2" y="6" rx="6"></rect>
+          </svg>
+        </div>
+        <span class="usecase-name">Gaming</span>
+        <div class="rating-dots" data-rating="0">
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+        </div>
+      </div>
+
+      <div class="usecase-card" id="rating-video-chat" title="Video Conferencing & Calls">
+        <div class="usecase-icon-wrap">
+          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 8-6 4 6 4V8Z"></path>
+            <rect width="14" height="12" x="2" y="6" rx="2"></rect>
+          </svg>
+        </div>
+        <span class="usecase-name">Video Chat</span>
+        <div class="rating-dots" data-rating="0">
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+        </div>
+      </div>
+
+      <div class="usecase-card" id="rating-browsing" title="Web Browsing & Responsiveness">
+        <div class="usecase-icon-wrap">
+          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <span class="usecase-name">Browsing</span>
+        <div class="rating-dots" data-rating="0">
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+          <span class="rating-dot"></span>
+        </div>
       </div>
     </section>
+
+    <!-- 4. Two-Column Footer Section (Connection Details & 5-Star Provider Rating) -->
+    <section class="test-footer-grid">
+      <!-- Left Column: Connection Details (Reused Component Structure) -->
+      <div class="test-footer-col connection-col">
+        <div class="conn-item">
+          <span class="conn-icon">🏢</span>
+          <span class="conn-label">ISP:</span>
+          <span class="conn-val" id="test-conn-isp-val">Cloudflare CDN</span>
+        </div>
+        <div class="conn-item">
+          <span class="conn-icon">📍</span>
+          <span class="conn-label">Location:</span>
+          <span class="conn-val" id="test-conn-location-val">Global Edge (Auto)</span>
+        </div>
+        <button type="button" id="test-change-server-link" class="change-server-link">Change Server</button>
+      </div>
+
+      <!-- Right Column: Rate Your Provider (5-Star Interactive Rating Widget) -->
+      <div class="test-footer-col rating-col">
+        <div class="provider-rating-header">
+          <span class="rating-header-label">Rate Your Provider</span>
+          <span class="rating-status-text" id="rating-feedback">Tap to rate</span>
+        </div>
+        <div class="star-rating-widget" id="star-rating" role="radiogroup" aria-label="Rate your provider">
+          <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
+          <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
+          <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
+          <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
+          <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Button Group -->
+    <div class="test-actions-group">
+      <button id="run-test-btn" class="main-btn">Start Test</button>
+      <button type="button" id="back-home-btn" class="back-home-btn">← Back to Menu</button>
+    </div>
+  </section>
 
     <!-- History Section -->
     <section class="history-section">
@@ -291,6 +466,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.4"></script>
+  <script src="script.js?v=3.3"></script>
 </body>
 </html>
