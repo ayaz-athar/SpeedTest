@@ -12,22 +12,21 @@ const TIMEOUT_PING_MS = 10000;
 const TIMEOUT_TRANSFER_MS = 30000;
 
 // Non-linear scale mapping matching the exact visual positions on the 270-degree arc:
-// 0 Mbps (135°), 5 Mbps (165°), 10 Mbps (195°), 50 Mbps (240°), 100 Mbps (270°),
-// 250 Mbps (310°), 500 Mbps (345°), 750 Mbps (375°), 1000 Mbps (405°)
+// Low speeds (0-100 Mbps) occupy the first 50% of the visual space for high precision at common speeds;
+// High speeds (100-1000 Mbps) compress toward the end.
 const GAUGE_SCALE_POINTS = [
   { val: 0, frac: 0.000 },
-  { val: 5, frac: 0.111 },
-  { val: 10, frac: 0.222 },
-  { val: 50, frac: 0.389 },
+  { val: 10, frac: 0.185 },
+  { val: 50, frac: 0.352 },
   { val: 100, frac: 0.500 },
-  { val: 250, frac: 0.648 },
-  { val: 500, frac: 0.778 },
-  { val: 750, frac: 0.889 },
+  { val: 250, frac: 0.667 },
+  { val: 500, frac: 0.796 },
+  { val: 750, frac: 0.907 },
   { val: 1000, frac: 1.000 }
 ];
 
 /**
- * Converts a speed in Mbps to a 0.0 - 1.0 fraction along the 270-degree arc.
+ * Converts a speed in Mbps to a 0.0 - 1.0 fraction along the 270-degree arc using logarithmic distribution.
  */
 function speedToGaugeFraction(speed) {
   const num = Math.max(0, Number(speed) || 0);
@@ -72,6 +71,55 @@ function getActiveServer() {
 }
 
 /* ==========================================================================
+   Theme Mode Management (Light / Dark)
+   ========================================================================== */
+
+const THEME_STORAGE_KEY = 'speedtest-theme-mode';
+
+function initThemeMode() {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  if (savedTheme) {
+    applyThemeMode(savedTheme);
+  } else {
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyThemeMode(prefersDark ? 'dark' : 'light');
+  }
+
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyThemeMode(next);
+    });
+  }
+
+  // Listen for system theme changes if user has not set a manual preference
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+        applyThemeMode(e.matches ? 'dark' : 'light');
+      }
+    });
+  }
+}
+
+function applyThemeMode(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem(THEME_STORAGE_KEY, theme);
+
+  const icon = document.querySelector('.theme-icon');
+  if (icon) {
+    icon.textContent = theme === 'dark' ? '🌙' : '☀️';
+  }
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#09090b' : '#f4f4f7');
+  }
+}
+
+/* ==========================================================================
    UI Helpers: Alerts, Status, & Gauge
    ========================================================================== */
 
@@ -87,60 +135,117 @@ function hideError() {
   if (alertEl) alertEl.classList.add('hidden');
 }
 
+/* ==========================================================================
+   Continuous 60FPS Gauge & Number Physics Animation Engine
+   ========================================================================== */
+
+let currentGaugeValue = 0;
+let targetGaugeValue = 0;
+let gaugeAnimFrameId = null;
+let currentGaugeType = 'down';
+
 /**
- * Updates the circular 270-degree speedometer gauge.
- * @param {number} value - Speed in Mbps
- * @param {string} [type='down'] - 'down' for download (↓) or 'up' for upload (↑)
+ * Directly renders a single animation frame to DOM elements.
+ * @param {number} value - Interpolated speed value in Mbps
+ * @param {string} type - 'down' or 'up'
  */
-function updateGauge(value, type = 'down') {
+function renderGaugeFrame(value, type) {
   const needle = document.getElementById('gauge-needle');
   const arc = document.getElementById('gauge-progress-arc');
   const speedDisplay = document.getElementById('speed-number');
   const unitIcon = document.getElementById('unit-icon');
 
-  const rawVal = Math.max(0, Number(value) || 0);
-  const fraction = speedToGaugeFraction(rawVal);
-
-  // Needle rotates from -135deg (0 Mbps) to +135deg (1000 Mbps) around center (150, 140)
+  const fraction = speedToGaugeFraction(value);
   const rotationAngle = -135 + (fraction * 270);
+
   if (needle) {
-    needle.style.transform = `rotate(${rotationAngle.toFixed(2)}deg)`;
     needle.setAttribute('transform', `rotate(${rotationAngle.toFixed(2)} 150 140)`);
+    needle.style.transform = `rotate(${rotationAngle.toFixed(2)}deg)`;
   }
 
-  // Progress arc offset
   if (arc) {
     const offset = GAUGE_ARC_LENGTH * (1 - fraction);
     arc.style.strokeDashoffset = offset.toFixed(2);
   }
 
-  // Center-Bottom speed number
   if (speedDisplay) {
-    const formatted = rawVal >= 100 ? rawVal.toFixed(1) : rawVal.toFixed(2);
-    if (speedDisplay.textContent !== formatted) {
-      speedDisplay.textContent = formatted;
-    }
+    const formatted = value >= 100 ? value.toFixed(1) : value.toFixed(2);
+    speedDisplay.textContent = formatted;
   }
 
-  // Direction indicator icon
   if (unitIcon) {
     unitIcon.textContent = type === 'up' ? '↑' : '↓';
-    unitIcon.style.color = type === 'up' ? '#c77dff' : '#2ec4b6';
+    unitIcon.style.color = type === 'up' ? 'var(--purple)' : 'var(--teal)';
+  }
+}
+
+/**
+ * Updates the speedometer gauge with continuous 60fps spring-eased interpolation.
+ * @param {number} targetValue - Destination speed in Mbps
+ * @param {string} [type='down'] - 'down' for download (↓) or 'up' for upload (↑)
+ * @param {boolean} [immediate=false] - If true, snaps immediately without animation
+ */
+function updateGauge(targetValue, type = 'down', immediate = false) {
+  currentGaugeType = type;
+  targetGaugeValue = Math.max(0, Number(targetValue) || 0);
+
+  if (immediate) {
+    if (gaugeAnimFrameId) {
+      cancelAnimationFrame(gaugeAnimFrameId);
+      gaugeAnimFrameId = null;
+    }
+    currentGaugeValue = targetGaugeValue;
+    renderGaugeFrame(currentGaugeValue, currentGaugeType);
+    return;
+  }
+
+  if (!gaugeAnimFrameId) {
+    let lastTime = performance.now();
+
+    function animLoop(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+
+      // Exponential spring easing for silky smooth 60fps glide and settling
+      const diff = targetGaugeValue - currentGaugeValue;
+      if (Math.abs(diff) < 0.01) {
+        currentGaugeValue = targetGaugeValue;
+        renderGaugeFrame(currentGaugeValue, currentGaugeType);
+        gaugeAnimFrameId = null;
+        return;
+      }
+
+      currentGaugeValue += diff * (1 - Math.exp(-10.0 * dt));
+      renderGaugeFrame(currentGaugeValue, currentGaugeType);
+      gaugeAnimFrameId = requestAnimationFrame(animLoop);
+    }
+
+    gaugeAnimFrameId = requestAnimationFrame(animLoop);
   }
 }
 
 window.updateGauge = updateGauge;
+
+/**
+ * Triggers a brief micro-interaction pop on an element when its value locks in.
+ */
+function triggerLockIn(element) {
+  if (!element) return;
+  element.classList.remove('lock-in');
+  void element.offsetWidth; // Force reflow
+  element.classList.add('lock-in');
+}
 
 /* ==========================================================================
    Benchmark Logic
    ========================================================================== */
 
 /**
- * Measures round-trip ping latency.
+ * Measures round-trip ping latency and calculates network jitter.
  */
 async function testPing(server) {
   const times = [];
-  const TOTAL_PINGS = 5;
+  const TOTAL_PINGS = 6;
 
   for (let i = 0; i < TOTAL_PINGS; i++) {
     const controller = new AbortController();
@@ -171,7 +276,19 @@ async function testPing(server) {
   // Discard first warmup ping
   const validTimes = times.slice(1);
   const sum = validTimes.reduce((acc, curr) => acc + curr, 0);
-  return sum / validTimes.length;
+  const avgPing = sum / validTimes.length;
+
+  // RFC 1889 Jitter formula (Mean absolute difference between consecutive pings)
+  let diffSum = 0;
+  for (let i = 0; i < validTimes.length - 1; i++) {
+    diffSum += Math.abs(validTimes[i + 1] - validTimes[i]);
+  }
+  const jitter = validTimes.length > 1 ? (diffSum / (validTimes.length - 1)) : 0.8;
+
+  return {
+    ping: avgPing,
+    jitter: jitter
+  };
 }
 
 /**
@@ -390,12 +507,18 @@ async function runSpeedTest() {
   const serverSelect = document.getElementById('server-select');
   const dlHeaderCol = document.getElementById('stat-download');
   const ulHeaderCol = document.getElementById('stat-upload');
+  const pingItem = document.getElementById('stat-ping');
+  const jitterItem = document.getElementById('stat-jitter');
+  const gaugeContainer = document.querySelector('.gauge-container');
+  const speedNumber = document.getElementById('speed-number');
   
   const pingValEl = document.getElementById('ping-value');
+  const jitterValEl = document.getElementById('jitter-value');
   const downloadValEl = document.getElementById('download-value');
   const uploadValEl = document.getElementById('upload-value');
 
   const server = getActiveServer();
+  updateConnectionInfo(server);
 
   const sysStatus = document.getElementById('terminal-status');
   const statusDot = document.getElementById('status-dot');
@@ -409,52 +532,89 @@ async function runSpeedTest() {
   if (serverSelect) serverSelect.disabled = true;
   if (sysStatus) sysStatus.textContent = 'Testing';
   if (statusDot) statusDot.classList.add('active');
+  if (gaugeContainer) gaugeContainer.classList.add('running');
 
-  [dlHeaderCol, ulHeaderCol].forEach(c => c && c.classList.remove('active', 'completed'));
+  // Reset UI stages
+  [dlHeaderCol, ulHeaderCol, pingItem, jitterItem].forEach(c => c && c.classList.remove('active', 'completed'));
   if (pingValEl) pingValEl.textContent = '—';
+  if (jitterValEl) jitterValEl.textContent = '—';
   if (downloadValEl) downloadValEl.textContent = '—';
   if (uploadValEl) uploadValEl.textContent = '—';
-  updateGauge(0, 'down');
+  updateGauge(0, 'down', false);
 
-  let pingResult = 0;
+  let pingResult = { ping: 0, jitter: 0 };
   let downloadResult = 0;
   let uploadResult = 0;
 
   try {
-    // 1. Ping
-    pingResult = await testPing(server);
-    if (pingValEl) pingValEl.textContent = pingResult.toFixed(1);
+    // ----------------------------------------------------
+    // STAGE 1: PING & JITTER (Latency)
+    // ----------------------------------------------------
+    if (pingItem) pingItem.classList.add('active');
+    if (jitterItem) jitterItem.classList.add('active');
 
-    // 2. Download
+    pingResult = await testPing(server);
+
+    if (pingValEl) {
+      pingValEl.textContent = pingResult.ping.toFixed(1);
+      triggerLockIn(pingValEl);
+    }
+    if (jitterValEl) {
+      jitterValEl.textContent = pingResult.jitter.toFixed(1);
+      triggerLockIn(jitterValEl);
+    }
+    if (pingItem) {
+      pingItem.classList.remove('active');
+      pingItem.classList.add('completed');
+    }
+    if (jitterItem) {
+      jitterItem.classList.remove('active');
+      jitterItem.classList.add('completed');
+    }
+
+    // Smooth stage transition pause
+    await new Promise(r => setTimeout(r, 250));
+
+    // ----------------------------------------------------
+    // STAGE 2: DOWNLOAD
+    // ----------------------------------------------------
     if (dlHeaderCol) dlHeaderCol.classList.add('active');
     downloadResult = await testDownload(server, (progress) => {
-      updateGauge(progress.currentSpeedMbps, 'down');
+      updateGauge(progress.currentSpeedMbps, 'down', true);
     });
-    if (downloadValEl) downloadValEl.textContent = downloadResult.toFixed(2);
+    if (downloadValEl) {
+      downloadValEl.textContent = downloadResult.toFixed(2);
+      triggerLockIn(downloadValEl);
+    }
     if (dlHeaderCol) {
       dlHeaderCol.classList.remove('active');
       dlHeaderCol.classList.add('completed');
     }
 
-    // Pause transition
-    updateGauge(0, 'up');
-    await new Promise(r => setTimeout(r, 400));
+    // Smooth stage transition crossfade pause
+    updateGauge(0, 'up', true);
+    await new Promise(r => setTimeout(r, 350));
 
-    // 3. Upload
+    // ----------------------------------------------------
+    // STAGE 3: UPLOAD
+    // ----------------------------------------------------
     if (ulHeaderCol) ulHeaderCol.classList.add('active');
     uploadResult = await testUpload(server, (progress) => {
-      updateGauge(progress.currentSpeedMbps, 'up');
+      updateGauge(progress.currentSpeedMbps, 'up', true);
     });
-    if (uploadValEl) uploadValEl.textContent = uploadResult.toFixed(2);
+    if (uploadValEl) {
+      uploadValEl.textContent = uploadResult.toFixed(2);
+      triggerLockIn(uploadValEl);
+    }
     if (ulHeaderCol) {
       ulHeaderCol.classList.remove('active');
       ulHeaderCol.classList.add('completed');
     }
 
-    // Save result
+    // Save result to persistent storage
     const testResult = {
       target: server.displayName,
-      ping: Number(pingResult.toFixed(1)),
+      ping: Number(pingResult.ping.toFixed(1)),
       download: Number(downloadResult.toFixed(2)),
       upload: Number(uploadResult.toFixed(2)),
       timestamp: new Date().toISOString()
@@ -462,18 +622,20 @@ async function runSpeedTest() {
     saveHistoryResult(testResult);
     renderHistoryTable();
 
-    // Retain final download speed on gauge
-    updateGauge(downloadResult, 'down');
+    // Settle gauge on final download speed and retain visibility
+    updateGauge(downloadResult, 'down', true);
+    if (speedNumber) triggerLockIn(speedNumber);
     if (sysStatus) sysStatus.textContent = 'Ready';
     if (statusDot) statusDot.classList.remove('active');
 
   } catch (err) {
     console.error('Speed test error:', err);
     showError(err.message || 'Benchmark error occurred.');
-    updateGauge(0, 'down');
+    updateGauge(0, 'down', false);
     if (sysStatus) sysStatus.textContent = 'Error';
     if (statusDot) statusDot.classList.remove('active');
   } finally {
+    if (gaugeContainer) gaugeContainer.classList.remove('running');
     if (runBtn) {
       runBtn.disabled = false;
       runBtn.textContent = 'Start Test';
@@ -482,13 +644,40 @@ async function runSpeedTest() {
   }
 }
 
+/**
+ * Updates the 2-column connection info display.
+ */
+function updateConnectionInfo(server) {
+  const serverEl = document.getElementById('info-server-val');
+  const protocolEl = document.getElementById('info-protocol-val');
+  if (serverEl) {
+    serverEl.textContent = server.id === 'local' 
+      ? 'Localhost Node (Port 3001)' 
+      : 'Cloudflare Edge (Multi-CDN)';
+  }
+  if (protocolEl) {
+    protocolEl.textContent = server.id === 'local'
+      ? 'HTTP/1.1 REST Chunked'
+      : 'HTTPS / Streams API';
+  }
+}
+
 /* ==========================================================================
    DOM Init & Event Listeners
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeMode();
   updateGauge(0, 'down');
   renderHistoryTable();
+  updateConnectionInfo(getActiveServer());
+
+  const serverSelect = document.getElementById('server-select');
+  if (serverSelect) {
+    serverSelect.addEventListener('change', () => {
+      updateConnectionInfo(getActiveServer());
+    });
+  }
 
   const runBtn = document.getElementById('run-test-btn');
   if (runBtn) {

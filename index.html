@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.4">
 </head>
 <body>
 
@@ -30,6 +30,10 @@
       </div>
       
       <div class="nav-controls">
+        <button id="theme-toggle-btn" class="theme-toggle-pill" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+
         <div class="server-pill">
           <select id="server-select" class="server-select" aria-label="Select Test Server">
             <option value="cloudflare" selected>Cloudflare Edge</option>
@@ -40,19 +44,36 @@
         <div class="dev-top-badge">
           <span class="dev-tag">BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
           <div class="dev-mini-links">
-            <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub">GH</a>
+            <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+            </a>
             <span class="sep">/</span>
-            <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn">IN</a>
+            <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45A1.45 1.45 0 0 0 6.46 5.86a1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/>
+              </svg>
+            </a>
             <span class="sep">/</span>
-            <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram">IG</a>
+            <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
             <span class="sep">/</span>
-            <a href="mailto:ayaz.athar.44@gmail.com" title="Email">✉</a>
+            <a href="mailto:ayaz.athar.44@gmail.com" title="Email" aria-label="Email">
+              <svg class="dev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
     </nav>
 
-    <!-- Top Metrics Summary Cards -->
+    <!-- Top Metrics Summary Cards (DOWNLOAD & UPLOAD) -->
     <section class="metrics-row">
       <!-- Download Box -->
       <div class="metric-box" id="stat-download">
@@ -77,13 +98,21 @@
       </div>
     </section>
 
-    <!-- Sub-metrics Row (Ping & Status) -->
-    <section class="sub-bar">
-      <div class="ping-item" id="stat-ping">
-        <span class="ping-label">Latency</span>
-        <span class="ping-num"><span id="ping-value">—</span> <span class="unit-label">ms</span></span>
+    <!-- Compact Sub-metrics Row (Ping, Jitter & Status) -->
+    <section class="sub-bar compact-stats-bar">
+      <div class="stat-pill-item" id="stat-ping">
+        <span class="stat-pill-icon ping-icon">⟷</span>
+        <span class="stat-pill-label">Ping</span>
+        <span class="stat-pill-val"><span id="ping-value">—</span> <span class="unit-mini">ms</span></span>
       </div>
-      <div class="status-badge">
+
+      <div class="stat-pill-item" id="stat-jitter">
+        <span class="stat-pill-icon jitter-icon">〰</span>
+        <span class="stat-pill-label">Jitter</span>
+        <span class="stat-pill-val"><span id="jitter-value">—</span> <span class="unit-mini">ms</span></span>
+      </div>
+
+      <div class="status-badge" id="stat-status">
         <span class="status-dot" id="status-dot"></span>
         <span id="terminal-status">Ready</span>
       </div>
@@ -95,7 +124,7 @@
       <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
     </div>
 
-    <!-- Circular Speedometer Gauge -->
+    <!-- Circular Speedometer Gauge (Centerpiece) -->
     <div class="gauge-container">
       <svg class="gauge-svg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet">
         <defs>
@@ -109,15 +138,15 @@
 
           <!-- Needle Gradient -->
           <linearGradient id="needleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#2a2430" />
+            <stop offset="0%" stop-color="var(--surface-hover)" />
             <stop offset="60%" stop-color="#F4D35E" />
             <stop offset="100%" stop-color="#ffffff" />
           </linearGradient>
 
           <!-- Subtle Radial Inner Glow -->
           <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(244, 211, 94, 0.05)" />
-            <stop offset="100%" stop-color="transparent" />
+            <stop offset="0%" stop-color="var(--border-active)" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="transparent" stop-opacity="0" />
           </radialGradient>
         </defs>
 
@@ -128,7 +157,7 @@
         <path 
           d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
           fill="none" 
-          stroke="#1b1a23" 
+          class="gauge-track-bg" 
           stroke-width="18" 
           stroke-linecap="round" 
         />
@@ -145,23 +174,34 @@
           stroke-dashoffset="461.8"
         />
 
-        <!-- Scale Numbers (Positioned around Radius 72 inside the arc) -->
+        <!-- Subtle Static Tick Marks (Dim Gold / Accent) -->
+        <g class="gauge-ticks" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" opacity="0.55">
+          <line x1="90.6" y1="199.4" x2="86.4" y2="203.6" />
+          <line x1="66.3" y1="132.7" x2="60.3" y2="132.2" />
+          <line x1="96.0" y1="75.7" x2="92.1" y2="71.1" />
+          <line x1="150.0" y1="56.0" x2="150.0" y2="50.0" />
+          <line x1="209.4" y1="80.6" x2="213.6" y2="76.4" />
+          <line x1="232.7" y1="125.4" x2="238.6" y2="124.4" />
+          <line x1="228.9" y1="168.7" x2="234.6" y2="170.8" />
+          <line x1="209.4" y1="199.4" x2="213.6" y2="203.6" />
+        </g>
+
+        <!-- Scale Numbers (Positioned at 0, 10, 50, 100, 250, 500, 750, 1000) -->
         <g class="scale-labels" text-anchor="middle" dominant-baseline="central">
-          <text x="96" y="194">0</text>
-          <text x="82" y="158">5</text>
-          <text x="82" y="122">10</text>
-          <text x="115" y="79">50</text>
-          <text x="150" y="70">100</text>
-          <text x="195" y="86">250</text>
-          <text x="218" y="122">500</text>
-          <text x="218" y="158">750</text>
-          <text x="204" y="194">1000</text>
+          <text x="100" y="190">0</text>
+          <text x="79" y="134">10</text>
+          <text x="104" y="86">50</text>
+          <text x="150" y="69">100</text>
+          <text x="200" y="90">250</text>
+          <text x="220" y="128">500</text>
+          <text x="217" y="164">750</text>
+          <text x="200" y="190">1000</text>
         </g>
 
         <!-- Tapered Needle (Rotating around exact center 150, 140) -->
         <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 150 140)">
           <polygon points="144,140 148.5,46 151.5,46 156,140" fill="url(#needleGradient)" opacity="0.9" />
-          <circle cx="150" cy="140" r="14" fill="#121118" stroke="#F4D35E" stroke-width="2.2" />
+          <circle cx="150" cy="140" r="14" class="needle-pivot-outer" stroke="#F4D35E" stroke-width="2.2" />
           <circle cx="150" cy="140" r="4.5" fill="#F4D35E" />
         </g>
       </svg>
@@ -177,6 +217,18 @@
 
     <!-- Main Action Button -->
     <button id="run-test-btn" class="main-btn">Start Test</button>
+
+    <!-- Connection & Test Metadata Info Row (2 Columns) -->
+    <section class="connection-info-row">
+      <div class="info-col">
+        <span class="info-col-label">Server Location</span>
+        <span class="info-col-val" id="info-server-val">Cloudflare Edge (Multi)</span>
+      </div>
+      <div class="info-col right-aligned">
+        <span class="info-col-label">Test Protocol</span>
+        <span class="info-col-val" id="info-protocol-val">HTTPS / Streams API</span>
+      </div>
+    </section>
 
     <!-- History Section -->
     <section class="history-section">
@@ -207,17 +259,38 @@
     <div class="dev-info-inner">
       <span class="dev-tag">&gt; BUILT_BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
       <div class="dev-links">
-        <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub">
+          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          GITHUB
+        </a>
         <span class="sep">/</span>
-        <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45A1.45 1.45 0 0 0 6.46 5.86a1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/>
+          </svg>
+          LINKEDIN
+        </a>
         <span class="sep">/</span>
-        <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+        <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          INSTAGRAM
+        </a>
         <span class="sep">/</span>
-        <a href="mailto:ayaz.athar.44@gmail.com">EMAIL</a>
+        <a href="mailto:ayaz.athar.44@gmail.com" title="Email">
+          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          EMAIL
+        </a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2.4"></script>
 </body>
 </html>
