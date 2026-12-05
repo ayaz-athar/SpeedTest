@@ -1,471 +1,940 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Ultra-clean internet speed test benchmark with real-time streaming and precision metrics.">
-  <meta name="theme-color" content="#F1DEC4">
-  <meta name="author" content="Antigravity">
-  
-  <title>SpeedTest — Clean Precision Benchmark</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SpeedTest — Precision internet performance diagnostics measuring latency, jitter, download, and upload throughput in real time.">
+  <meta name="theme-color" content="#0B0D0C">
+  <meta name="author" content="Ayaz Athar">
 
-  <!-- SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23F1DEC4' stroke='%23BD4444' stroke-width='4'/%3E%3Cpath d='M25 75 A 35 35 0 1 1 75 75' fill='none' stroke='%2373976A' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23BD4444'/%3E%3C/svg%3E">
+  <title>SpeedTest — Network Performance Diagnostics</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Minimal Instrument SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D0C' stroke='%2329312B' stroke-width='2'/%3E%3Cpath d='M16 44 A 22 22 0 1 1 48 44' fill='none' stroke='%2329312B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 44 A 22 22 0 0 1 44 16' fill='none' stroke='%23B5E48C' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='3.5' fill='%23B5E48C'/%3E%3C/svg%3E">
+
+  <!-- Single Consistent Primary Typeface: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css?v=3.3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 <body>
+  <a class="skip-link" href="#test">Skip to speed test</a>
 
-  <main class="app-card">
-    <!-- Top Navigation Bar -->
-    <nav class="app-nav">
-      <div class="brand-badge">
-        <span class="brand-dot"></span>
-        SpeedTest
-      </div>
-      
-      <div class="nav-controls">
-        <button id="theme-toggle-btn" class="apple-switch" title="Toggle Light/Dark Mode" aria-label="Toggle Theme" role="switch" aria-checked="false">
-          <span class="switch-track">
-            <span class="switch-thumb">
-              <!-- Sun Icon (Light Mode) -->
-              <svg class="switch-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4" fill="currentColor"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-              </svg>
-              <!-- Moon Crescent Icon (Dark Mode) -->
-              <svg class="switch-icon icon-moon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </span>
-          </span>
+  <!-- ======================================================================
+       TOP NAVIGATION (Restrained, Single-Line, Sticky)
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#test" class="brand" aria-label="SpeedTest Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="0.75" y="0.75" width="26.5" height="26.5" rx="7" fill="#111513" stroke="#29312B" stroke-width="1.5"/>
+            <path d="M7.5 18.8A8.2 8.2 0 1 1 20.5 18.8" stroke="#29312B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7.5 18.8A8.2 8.2 0 0 1 18.2 7" stroke="#B5E48C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 14L18.5 9.5" stroke="#F0F2ED" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="1.6" fill="#B5E48C"/>
+          </svg>
+        </span>
+        <span class="brand-name">SpeedTest</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#test" class="nav-link active" data-nav="test">Test</a>
+        <a href="#history" class="nav-link" data-nav="history">History</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="net-status" id="nav-connection-status" aria-live="polite" title="Browser Network Connectivity">
+          <span class="net-dot" id="nav-status-dot" aria-hidden="true"></span>
+          <span class="net-label" id="nav-status-text">Online</span>
+        </div>
+
+        <div class="header-bmc">
+          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ayazathar" data-color="#000000" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Settings" title="Settings">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
         </button>
 
-        <div class="server-pill">
-          <select id="server-select" class="server-select" aria-label="Select Test Server">
-            <option value="cloudflare" selected>Cloudflare Edge</option>
-            <option value="local">Local Node (3001)</option>
-          </select>
-        </div>
-
-        <div class="dev-top-badge">
-          <span class="dev-tag">BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
-          <div class="dev-mini-links">
-            <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </a>
-            <span class="sep">/</span>
-            <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
-              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45A1.45 1.45 0 0 0 6.46 5.86a1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/>
-              </svg>
-            </a>
-            <span class="sep">/</span>
-            <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram">
-              <svg class="dev-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-            </a>
-            <span class="sep">/</span>
-            <a href="mailto:ayaz.athar.44@gmail.com" title="Email" aria-label="Email">
-              <svg class="dev-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- 2. Thin Horizontal Accent Line -->
-    <div class="header-accent-line"></div>
-
-    <!-- 3. Idle View (Default state before testing starts) -->
-    <section class="idle-view" id="idle-view">
-      <!-- Centerpiece: Large Circular "GO" Button/Dial -->
-      <div class="go-dial-wrapper">
-        <button id="go-btn" class="go-circle-btn" aria-label="Start Speed Test">
-          <span class="go-ring-glow"></span>
-          <span class="go-text">GO</span>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-md menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-md menu-icon-close hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
-      </div>
-
-      <!-- 4. Connection Info in a Horizontal Row -->
-      <div class="connection-quick-info">
-        <div class="conn-item">
-          <span class="conn-icon">🏢</span>
-          <span class="conn-label">ISP:</span>
-          <span class="conn-val" id="conn-isp-val">Cloudflare CDN</span>
-        </div>
-        <span class="conn-divider">•</span>
-        <div class="conn-item">
-          <span class="conn-icon">📍</span>
-          <span class="conn-label">Location:</span>
-          <span class="conn-val" id="conn-location-val">Global Edge (Auto)</span>
-        </div>
-        <span class="conn-divider">•</span>
-        <button type="button" id="change-server-link" class="change-server-link">Change Server</button>
-      </div>
-
-      <!-- 5. Row of 2 Toggle Options (Connection Modes) -->
-      <div class="mode-toggles-row">
-        <button type="button" class="mode-pill active" id="mode-multi" data-mode="multi">
-          <span class="mode-dot"></span> Multi-Stream
-        </button>
-        <button type="button" class="mode-pill" id="mode-single" data-mode="single">
-          <span class="mode-dot"></span> Single-Stream
-        </button>
-      </div>
-    </section>
-
-    <!-- Active Testing & Results View (Revealed with smooth 300ms fade/slide when testing starts) -->
-    <section class="test-view hidden" id="test-view">
-      <!-- 1. Top: Two Phase Tabs (DOWNLOAD Mbps & UPLOAD Mbps) with Animated Underline -->
-      <section class="phases-tabs-row">
-        <div class="phase-tab" id="stat-download">
-          <div class="phase-tab-header">
-            <span class="phase-icon down">↓</span>
-            <span class="phase-title">DOWNLOAD</span>
-          </div>
-          <div class="phase-tab-val-wrap">
-            <span class="phase-tab-val" id="download-value">—</span>
-            <span class="phase-unit">Mbps</span>
-          </div>
-          <div class="phase-underline"></div>
-        </div>
-
-        <div class="phase-tab" id="stat-upload">
-          <div class="phase-tab-header">
-            <span class="phase-icon up">↑</span>
-            <span class="phase-title">UPLOAD</span>
-          </div>
-          <div class="phase-tab-val-wrap">
-            <span class="phase-tab-val" id="upload-value">—</span>
-            <span class="phase-unit">Mbps</span>
-          </div>
-          <div class="phase-underline"></div>
-        </div>
-      </section>
-
-      <!-- 2. Compact Single-Row Telemetry Strip (Ping, Jitter, Loss, Status) -->
-      <section class="telemetry-strip">
-        <div class="telemetry-item" id="stat-ping">
-          <span class="tele-circle-icon ping-bg">⟷</span>
-          <span class="tele-label">Ping</span>
-          <span class="tele-val"><span id="ping-value">—</span> <span class="tele-unit">ms</span></span>
-        </div>
-
-        <div class="telemetry-divider"></div>
-
-        <div class="telemetry-item" id="stat-jitter">
-          <span class="tele-circle-icon jitter-bg">〰</span>
-          <span class="tele-label">Jitter</span>
-          <span class="tele-val"><span id="jitter-value">—</span> <span class="tele-unit">ms</span></span>
-        </div>
-
-        <div class="telemetry-divider"></div>
-
-        <div class="telemetry-item" id="stat-loss">
-          <span class="tele-circle-icon loss-bg">✓</span>
-          <span class="tele-label">Loss</span>
-          <span class="tele-val"><span id="loss-value">0</span><span class="tele-unit">%</span></span>
-        </div>
-
-        <div class="telemetry-divider"></div>
-
-        <div class="telemetry-item status-tele" id="stat-status">
-          <span class="status-dot" id="status-dot"></span>
-          <span id="terminal-status" class="status-name">Ready</span>
-        </div>
-      </section>
-
-      <!-- Alert / Error Banner -->
-      <div id="terminal-alert" class="alert-banner hidden" role="alert">
-        <span id="alert-message">Unable to connect to the test server.</span>
-        <button id="alert-close" class="alert-close" aria-label="Dismiss">&times;</button>
-      </div>
-
-      <!-- Circular Speedometer Gauge (Centerpiece) -->
-      <div class="gauge-container">
-        <svg class="gauge-svg" viewBox="0 0 300 280" preserveAspectRatio="xMidYMid meet">
-          <defs>
-            <!-- Clean Smooth Gradient (Sage Green -> Deep Olive -> Terracotta Red) -->
-            <linearGradient id="speedGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#73976A" />
-              <stop offset="50%" stop-color="#677E61" />
-              <stop offset="100%" stop-color="#BD4444" />
-            </linearGradient>
-
-            <!-- Needle Gradient -->
-            <linearGradient id="needleGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#677E61" />
-              <stop offset="60%" stop-color="#BD4444" />
-              <stop offset="100%" stop-color="#a83939" />
-            </linearGradient>
-
-            <!-- Subtle Radial Inner Glow -->
-            <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#BD4444" stop-opacity="0.08" />
-              <stop offset="100%" stop-color="transparent" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-
-          <!-- Center Inner Glow Background -->
-          <circle cx="150" cy="140" r="95" fill="url(#centerGlow)" />
-
-          <!-- 270-degree Background Track (Radius 98, stroke-width 18) -->
-          <path 
-            d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
-            fill="none" 
-            class="gauge-track-bg" 
-            stroke-width="18" 
-            stroke-linecap="round" 
-          />
-
-          <!-- Active Filled Progress Arc -->
-          <path 
-            id="gauge-progress-arc"
-            d="M 80.7 209.3 A 98 98 0 1 1 219.3 209.3" 
-            fill="none" 
-            stroke="url(#speedGradient)" 
-            stroke-width="18" 
-            stroke-linecap="round" 
-            stroke-dasharray="461.8" 
-            stroke-dashoffset="461.8"
-          />
-
-          <!-- Subtle Static Tick Marks -->
-          <g class="gauge-ticks" stroke="#677E61" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
-            <line x1="90.6" y1="199.4" x2="86.4" y2="203.6" />
-            <line x1="66.3" y1="132.7" x2="60.3" y2="132.2" />
-            <line x1="96.0" y1="75.7" x2="92.1" y2="71.1" />
-            <line x1="150.0" y1="56.0" x2="150.0" y2="50.0" />
-            <line x1="209.4" y1="80.6" x2="213.6" y2="76.4" />
-            <line x1="232.7" y1="125.4" x2="238.6" y2="124.4" />
-            <line x1="228.9" y1="168.7" x2="234.6" y2="170.8" />
-            <line x1="209.4" y1="199.4" x2="213.6" y2="203.6" />
-          </g>
-
-          <!-- Scale Numbers (Positioned at 0, 10, 50, 100, 250, 500, 750, 1000) -->
-          <g class="scale-labels" text-anchor="middle" dominant-baseline="central">
-            <text x="100" y="190">0</text>
-            <text x="79" y="134">10</text>
-            <text x="104" y="86">50</text>
-            <text x="150" y="69">100</text>
-            <text x="200" y="90">250</text>
-            <text x="220" y="128">500</text>
-            <text x="217" y="164">750</text>
-            <text x="200" y="190">1000</text>
-          </g>
-
-          <!-- Tapered Needle (Rotating around exact center 150, 140) -->
-          <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 150 140)">
-            <polygon points="144,140 148.5,46 151.5,46 156,140" fill="url(#needleGradient)" opacity="0.9" />
-            <circle cx="150" cy="140" r="14" class="needle-pivot-outer" stroke="#BD4444" stroke-width="2.2" />
-            <circle cx="150" cy="140" r="4.5" fill="#BD4444" />
-          </g>
-        </svg>
-
-        <!-- Center-Bottom Digital Readout (Clean & Perfectly Proportioned) -->
-      <div class="gauge-readout">
-        <div id="speed-number" class="speed-number">0.00</div>
-        <div class="speed-unit">
-          <span class="unit-icon" id="unit-icon">↓</span> Mbps
-        </div>
       </div>
     </div>
 
-    <!-- 3. Use-Case Rating Cards Row (Streaming, Gaming, Video Chat, Browsing) -->
-    <section class="usecase-cards-row">
-      <div class="usecase-card" id="rating-streaming" title="4K Video Streaming Quality">
-        <div class="usecase-icon-wrap">
-          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="15" x="2" y="4" rx="2"></rect>
-            <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
-          </svg>
-        </div>
-        <span class="usecase-name">Streaming</span>
-        <div class="rating-dots" data-rating="0">
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
+    <div class="mobile-nav hidden" id="mobile-nav" aria-label="Mobile Navigation">
+      <div class="container mobile-nav-inner">
+        <a href="#test" class="mobile-nav-link" data-nav="test">Test</a>
+        <a href="#history" class="mobile-nav-link" data-nav="history">History</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
+        <div class="mobile-nav-meta">
+          <span>Network Status</span>
+          <span id="mobile-status-text">Online</span>
         </div>
       </div>
-
-      <div class="usecase-card" id="rating-gaming" title="Online Gaming & Low Latency">
-        <div class="usecase-icon-wrap">
-          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="6" y1="12" x2="10" y2="12"></line>
-            <line x1="8" y1="10" x2="8" y2="14"></line>
-            <line x1="15" y1="13" x2="15.01" y2="13"></line>
-            <line x1="18" y1="11" x2="18.01" y2="11"></line>
-            <rect width="20" height="12" x="2" y="6" rx="6"></rect>
-          </svg>
-        </div>
-        <span class="usecase-name">Gaming</span>
-        <div class="rating-dots" data-rating="0">
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-        </div>
-      </div>
-
-      <div class="usecase-card" id="rating-video-chat" title="Video Conferencing & Calls">
-        <div class="usecase-icon-wrap">
-          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m22 8-6 4 6 4V8Z"></path>
-            <rect width="14" height="12" x="2" y="6" rx="2"></rect>
-          </svg>
-        </div>
-        <span class="usecase-name">Video Chat</span>
-        <div class="rating-dots" data-rating="0">
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-        </div>
-      </div>
-
-      <div class="usecase-card" id="rating-browsing" title="Web Browsing & Responsiveness">
-        <div class="usecase-icon-wrap">
-          <svg class="usecase-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-        </div>
-        <span class="usecase-name">Browsing</span>
-        <div class="rating-dots" data-rating="0">
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-          <span class="rating-dot"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Two-Column Footer Section (Connection Details & 5-Star Provider Rating) -->
-    <section class="test-footer-grid">
-      <!-- Left Column: Connection Details (Reused Component Structure) -->
-      <div class="test-footer-col connection-col">
-        <div class="conn-item">
-          <span class="conn-icon">🏢</span>
-          <span class="conn-label">ISP:</span>
-          <span class="conn-val" id="test-conn-isp-val">Cloudflare CDN</span>
-        </div>
-        <div class="conn-item">
-          <span class="conn-icon">📍</span>
-          <span class="conn-label">Location:</span>
-          <span class="conn-val" id="test-conn-location-val">Global Edge (Auto)</span>
-        </div>
-        <button type="button" id="test-change-server-link" class="change-server-link">Change Server</button>
-      </div>
-
-      <!-- Right Column: Rate Your Provider (5-Star Interactive Rating Widget) -->
-      <div class="test-footer-col rating-col">
-        <div class="provider-rating-header">
-          <span class="rating-header-label">Rate Your Provider</span>
-          <span class="rating-status-text" id="rating-feedback">Tap to rate</span>
-        </div>
-        <div class="star-rating-widget" id="star-rating" role="radiogroup" aria-label="Rate your provider">
-          <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
-          <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
-          <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
-          <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
-          <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Action Button Group -->
-    <div class="test-actions-group">
-      <button id="run-test-btn" class="main-btn">Start Test</button>
-      <button type="button" id="back-home-btn" class="back-home-btn">← Back to Menu</button>
     </div>
-  </section>
+  </header>
 
-    <!-- History Section -->
-    <section class="history-section">
-      <div class="history-header">
-        <div class="history-title">Recent Tests</div>
-        <button id="clear-history-btn" class="clear-btn" title="Clear History">Clear</button>
+  <main class="main-shell">
+    <!-- ====================================================================
+         MAIN TEST WORKSPACE (Immediate Above-the-Fold Experience)
+         ==================================================================== -->
+    <section id="test" class="test-workspace" aria-label="Speed Test">
+      <div class="container">
+        <!-- Restrained Introduction + Active Configuration Bar -->
+        <div class="workspace-header">
+          <div class="workspace-intro">
+            <h1 class="workspace-title">Network Performance</h1>
+            <p class="workspace-subtitle">
+              Measure genuine round-trip latency, jitter, download, and upload throughput against edge or local endpoints.
+            </p>
+          </div>
+
+          <div class="workspace-controls">
+            <div class="segmented-control" role="group" aria-label="Connection stream mode">
+              <button type="button" class="segment-btn active" id="mode-multi" data-mode="multi" aria-pressed="true">
+                Multi-Stream
+              </button>
+              <button type="button" class="segment-btn" id="mode-single" data-mode="single" aria-pressed="false">
+                Single-Stream
+              </button>
+            </div>
+
+            <div class="node-select-wrap">
+              <label for="server-select" class="sr-only">Testing Server</label>
+              <span class="node-select-dot" aria-hidden="true"></span>
+              <select id="server-select" class="node-select" aria-label="Select testing server">
+                <option value="cloudflare" selected>Cloudflare Edge</option>
+                <option value="local">Local Node (3001)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Benchmark Surface -->
+        <div class="console-surface" id="console-frame" data-state="idle">
+          <!-- Stage Status & Step Indicator Strip -->
+          <div class="stage-bar">
+            <div class="stage-status-left" aria-live="polite">
+              <span class="stage-dot" id="stage-dot" aria-hidden="true"></span>
+              <span class="stage-badge" id="phase-badge">Ready</span>
+              <span class="stage-status-text" id="phase-status-text">Ready to measure connection performance</span>
+            </div>
+
+            <ol class="stage-stepper" id="stage-stepper" aria-label="Test stages">
+              <li class="step-item" data-step="init" title="1. Initializing connection"><span>1</span> Init</li>
+              <li class="step-item" data-step="ping" title="2. Measuring latency"><span>2</span> Ping</li>
+              <li class="step-item" data-step="jitter" title="3. Measuring jitter"><span>3</span> Jitter</li>
+              <li class="step-item" data-step="download" title="4. Testing download speed"><span>4</span> Down</li>
+              <li class="step-item" data-step="upload" title="5. Testing upload speed"><span>5</span> Up</li>
+              <li class="step-item" data-step="calc" title="6. Calculating results"><span>6</span> Calc</li>
+              <li class="step-item" data-step="done" title="7. Displaying final results"><span>7</span> Final</li>
+            </ol>
+          </div>
+
+          <!-- Inline Error Alert Banner -->
+          <div class="alert-banner hidden" id="terminal-alert" role="alert">
+            <div class="alert-content">
+              <svg class="icon-sm alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="alert-message">Unable to reach test server.</span>
+            </div>
+            <div class="alert-actions">
+              <button type="button" class="btn-inline" id="alert-retry-btn">Retry</button>
+              <button type="button" class="btn-inline" id="alert-switch-btn">Switch Server</button>
+              <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss error">&times;</button>
+            </div>
+          </div>
+
+          <!-- Two-Column Instrument Layout -->
+          <div class="console-grid">
+            <!-- LEFT: Precision SVG Speedometer & Action Controls -->
+            <div class="instrument-col">
+              <div class="gauge-stage" id="gauge-stage">
+                <svg class="gauge-svg" viewBox="0 0 380 330" role="img" aria-labelledby="gauge-a11y-title">
+                  <title id="gauge-a11y-title">Precision speedometer gauge from 0 to 1000 Mbps</title>
+                  <defs>
+                    <linearGradient id="downloadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#8FCB67"/>
+                      <stop offset="100%" stop-color="#B5E48C"/>
+                    </linearGradient>
+
+                    <linearGradient id="uploadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#6F786F"/>
+                      <stop offset="100%" stop-color="#8FCB67"/>
+                    </linearGradient>
+
+                    <radialGradient id="dialInnerShade" cx="50%" cy="52%" r="48%">
+                      <stop offset="0%" stop-color="#171C19" stop-opacity="0.7"/>
+                      <stop offset="78%" stop-color="#111513" stop-opacity="0.25"/>
+                      <stop offset="100%" stop-color="#0B0D0C" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Subtle Dial Face Shading -->
+                  <circle cx="190" cy="174" r="118" fill="url(#dialInnerShade)" class="dial-face-circle"/>
+
+                  <!-- Outer Precision Bezel Hairline (270 deg, r=141) -->
+                  <path
+                    d="M 90.30 273.70 A 141 141 0 1 1 289.70 273.70"
+                    fill="none"
+                    stroke="#29312B"
+                    stroke-width="1"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Inner Reference Hairline (270 deg, r=100) -->
+                  <path
+                    d="M 119.29 244.71 A 100 100 0 1 1 260.71 244.71"
+                    fill="none"
+                    stroke="#1D2420"
+                    stroke-width="1"
+                    stroke-dasharray="2 5"
+                  />
+
+                  <!-- Recessed Track (270 deg, r=118) -->
+                  <path
+                    d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
+                    fill="none"
+                    class="gauge-track-bg"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Active Progress Arc (circumference 270/360 * 2*PI*118 = 556.06) -->
+                  <path
+                    id="gauge-progress-arc"
+                    d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
+                    fill="none"
+                    stroke="url(#downloadArcGradient)"
+                    stroke-width="12"
+                    stroke-linecap="round"
+                    stroke-dasharray="556.06"
+                    stroke-dashoffset="556.06"
+                  />
+
+                  <!-- Subtle Ping Probe Ring -->
+                  <circle
+                    id="gauge-ping-ring"
+                    cx="190"
+                    cy="174"
+                    r="80"
+                    fill="none"
+                    stroke="#B5E48C"
+                    stroke-width="1.25"
+                    opacity="0"
+                  />
+
+                  <!-- Dynamically Generated Calibration Ticks & Labels -->
+                  <g id="gauge-ticks" class="gauge-ticks"></g>
+                  <g id="gauge-labels" class="gauge-labels"></g>
+
+                  <!-- Tapered Instrument Needle (Pivot at 190, 174) -->
+                  <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 190 174)">
+                    <polygon points="187.4,190 189.1,68 190.9,68 192.6,190" fill="#F0F2ED"/>
+                    <circle cx="190" cy="174" r="11.5" fill="#171C19" stroke="#29312B" stroke-width="1.75"/>
+                    <circle cx="190" cy="174" r="3.8" fill="#B5E48C"/>
+                  </g>
+                </svg>
+
+                <!-- Central Readout -->
+                <div class="gauge-readout">
+                  <span class="readout-tag" id="readout-mode-pill">Idle</span>
+                  <div class="speed-number-row">
+                    <span id="speed-number" class="speed-number">0.00</span>
+                  </div>
+                  <div class="speed-unit-row">
+                    <span class="unit-dir" id="unit-direction" aria-hidden="true"></span>
+                    <span class="speed-unit-label" id="speed-unit-label">Mbps</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="instrument-footer">
+                <div class="progress-wrap" aria-hidden="true">
+                  <div class="progress-track">
+                    <div class="progress-fill" id="phase-progress-fill"></div>
+                  </div>
+                  <div class="progress-meta">
+                    <span id="progress-stage-label">Standby</span>
+                    <span id="progress-percent-label">0%</span>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button type="button" class="btn btn-primary btn-run" id="run-test-btn">
+                    <span id="run-btn-label">Start Test</span>
+                  </button>
+
+                  <button type="button" class="btn btn-secondary hidden" id="cancel-test-btn">
+                    <span>Stop</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Core Telemetry Metrics + Live Throughput Chart -->
+            <div class="metrics-col">
+              <!-- Four Core Metrics (Download, Upload, Ping, Jitter) -->
+              <div class="core-metrics-grid">
+                <article class="metric-tile" id="card-download">
+                  <div class="metric-tile-head">
+                    <span class="metric-label">Download</span>
+                    <span class="metric-badge hidden" id="download-state-tag">Live</span>
+                  </div>
+                  <div class="metric-val-row">
+                    <span class="metric-val" id="download-value">—</span>
+                    <span class="metric-unit">Mbps</span>
+                  </div>
+                  <p class="metric-sub" id="download-desc">Ready to test</p>
+                </article>
+
+                <article class="metric-tile" id="card-upload">
+                  <div class="metric-tile-head">
+                    <span class="metric-label">Upload</span>
+                    <span class="metric-badge hidden" id="upload-state-tag">Live</span>
+                  </div>
+                  <div class="metric-val-row">
+                    <span class="metric-val" id="upload-value">—</span>
+                    <span class="metric-unit">Mbps</span>
+                  </div>
+                  <p class="metric-sub" id="upload-desc">Ready to test</p>
+                </article>
+
+                <article class="metric-tile" id="card-ping">
+                  <div class="metric-tile-head">
+                    <span class="metric-label">Ping</span>
+                    <span class="metric-badge hidden" id="ping-state-tag">Live</span>
+                  </div>
+                  <div class="metric-val-row">
+                    <span class="metric-val" id="ping-value">—</span>
+                    <span class="metric-unit">ms</span>
+                  </div>
+                  <p class="metric-sub" id="ping-desc">Round-trip latency</p>
+                </article>
+
+                <article class="metric-tile" id="card-jitter">
+                  <div class="metric-tile-head">
+                    <span class="metric-label">Jitter</span>
+                    <span class="metric-badge hidden" id="jitter-state-tag">Live</span>
+                  </div>
+                  <div class="metric-val-row">
+                    <span class="metric-val" id="jitter-value">—</span>
+                    <span class="metric-unit" id="jitter-unit">ms</span>
+                  </div>
+                  <p class="metric-sub" id="jitter-desc">RFC-1889 variance</p>
+                </article>
+              </div>
+
+              <!-- Secondary Precision Strip -->
+              <div class="telemetry-meta-strip">
+                <div class="meta-cell" title="Measured HTTP ping-probe failure ratio">
+                  <span class="meta-key">Probe Loss</span>
+                  <span class="meta-val"><span id="loss-value">N/A</span><span id="loss-unit"></span></span>
+                </div>
+                <div class="meta-sep" aria-hidden="true"></div>
+                <div class="meta-cell" title="Derived from RTT jitter and steady-state throughput consistency">
+                  <span class="meta-key">Stability</span>
+                  <span class="meta-val" id="stability-value">N/A</span>
+                </div>
+                <div class="meta-sep" aria-hidden="true"></div>
+                <div class="meta-cell">
+                  <span class="meta-key">Active Node</span>
+                  <span class="meta-val" id="active-node-label">Cloudflare Edge</span>
+                </div>
+              </div>
+
+              <!-- Real-Time Throughput Visualization -->
+              <div class="chart-panel">
+                <div class="chart-head">
+                  <div class="chart-title-wrap">
+                    <h2 class="chart-title">Throughput Over Time</h2>
+                    <span class="chart-subtitle" id="chart-subtitle">10 Hz sample window</span>
+                  </div>
+
+                  <div class="chart-tabs" role="tablist" aria-label="Chart series filter">
+                    <button type="button" class="chart-tab active" data-chart-view="both" role="tab" aria-selected="true">Both</button>
+                    <button type="button" class="chart-tab" data-chart-view="download" role="tab" aria-selected="false">Download</button>
+                    <button type="button" class="chart-tab" data-chart-view="upload" role="tab" aria-selected="false">Upload</button>
+                  </div>
+                </div>
+
+                <div class="chart-canvas-wrap" id="live-chart-wrap">
+                  <canvas id="live-speed-chart" aria-label="Real-time throughput graph over elapsed time"></canvas>
+                  <div class="chart-empty" id="chart-empty-overlay">
+                    <span>Run a test to plot live download and upload throughput samples</span>
+                  </div>
+                  <div class="chart-tooltip hidden" id="live-chart-tooltip" role="status"></div>
+                </div>
+
+                <div class="chart-foot">
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-line dl"></span>Download (Mbps)</span>
+                    <span class="legend-item"><span class="legend-line ul"></span>Upload (Mbps)</span>
+                  </div>
+                  <div class="chart-stats">
+                    <span>Peak: <strong id="chart-peak-val">N/A</strong></span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Samples: <strong id="chart-sample-count">0</strong></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="history-table-wrapper">
-        <table class="history-table">
-          <thead>
-            <tr>
-              <th class="th-time">Time</th>
-              <th class="th-node">Node</th>
-              <th class="th-num">Ping</th>
-              <th class="th-num">Down</th>
-              <th class="th-num">Up</th>
-            </tr>
-          </thead>
-          <tbody id="history-tbody">
-            <!-- Populated via script.js -->
-          </tbody>
-        </table>
+    </section>
+
+    <!-- ====================================================================
+         FINAL RESULTS REPORT (Stage 7 — Revealed upon completion)
+         ==================================================================== -->
+    <section id="results-dashboard" class="section-block hidden" aria-live="polite">
+      <div class="container">
+        <div class="panel-surface results-panel">
+          <div class="results-head">
+            <div>
+              <span class="section-eyebrow">Benchmark Report</span>
+              <h2 class="section-title">Session Summary</h2>
+              <p class="section-desc">
+                Evaluated against your configured thresholds. Actual application requirements vary by workload.
+              </p>
+            </div>
+
+            <div class="rating-summary" id="quality-badge-box">
+              <span class="rating-caption">Connection Rating</span>
+              <span class="rating-tier" id="quality-rating-label">—</span>
+              <span class="rating-criteria" id="quality-rating-detail">Run a benchmark to evaluate</span>
+            </div>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-cell">
+              <span class="report-label">Download (Sustained)</span>
+              <span class="report-val"><span id="res-download">—</span> <small>Mbps</small></span>
+              <span class="report-sub" id="res-download-peak">Peak: N/A</span>
+            </div>
+            <div class="report-cell">
+              <span class="report-label">Upload (Sustained)</span>
+              <span class="report-val"><span id="res-upload">—</span> <small>Mbps</small></span>
+              <span class="report-sub" id="res-upload-peak">Peak: N/A</span>
+            </div>
+            <div class="report-cell">
+              <span class="report-label">Ping (Average)</span>
+              <span class="report-val"><span id="res-ping">—</span> <small>ms</small></span>
+              <span class="report-sub" id="res-ping-range">Min/Max: N/A</span>
+            </div>
+            <div class="report-cell">
+              <span class="report-label">Jitter</span>
+              <span class="report-val" id="res-jitter">N/A</span>
+              <span class="report-sub">RFC-1889 variance</span>
+            </div>
+            <div class="report-cell">
+              <span class="report-label">Probe Loss</span>
+              <span class="report-val" id="res-loss">N/A</span>
+              <span class="report-sub" id="res-loss-detail">HTTP probes</span>
+            </div>
+            <div class="report-cell">
+              <span class="report-label">Test Duration</span>
+              <span class="report-val" id="res-duration">—</span>
+              <span class="report-sub" id="res-server-mode">Mode</span>
+            </div>
+          </div>
+
+          <div class="session-meta-row">
+            <span>Server: <strong id="res-server">—</strong></span>
+            <span>Completed: <strong id="res-timestamp">—</strong></span>
+            <span>Stability: <strong id="res-stability">N/A</strong></span>
+          </div>
+
+          <!-- Indicative Workload Fit -->
+          <div class="workloads-block">
+            <div class="workloads-head">
+              <h3 class="workloads-title">Indicative Activity Suitability</h3>
+              <span class="workloads-note">Estimates derived from session metrics, not service guarantees</span>
+            </div>
+
+            <div class="workloads-grid">
+              <div class="workload-item" id="act-streaming">
+                <div class="workload-top">
+                  <span class="workload-name">4K Streaming</span>
+                  <span class="workload-status" data-status-label>—</span>
+                </div>
+                <div class="workload-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="workload-hint" data-hint>—</span>
+              </div>
+
+              <div class="workload-item" id="act-gaming">
+                <div class="workload-top">
+                  <span class="workload-name">Online Gaming</span>
+                  <span class="workload-status" data-status-label>—</span>
+                </div>
+                <div class="workload-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="workload-hint" data-hint>—</span>
+              </div>
+
+              <div class="workload-item" id="act-conferencing">
+                <div class="workload-top">
+                  <span class="workload-name">Video Conferencing</span>
+                  <span class="workload-status" data-status-label>—</span>
+                </div>
+                <div class="workload-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="workload-hint" data-hint>—</span>
+              </div>
+
+              <div class="workload-item" id="act-browsing">
+                <div class="workload-top">
+                  <span class="workload-name">General Browsing</span>
+                  <span class="workload-status" data-status-label>—</span>
+                </div>
+                <div class="workload-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="workload-hint" data-hint>—</span>
+              </div>
+
+              <div class="workload-item" id="act-downloads">
+                <div class="workload-top">
+                  <span class="workload-name">Large Downloads</span>
+                  <span class="workload-status" data-status-label>—</span>
+                </div>
+                <div class="workload-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="workload-hint" data-hint>—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="results-retest-btn">Retest</button>
+            <button type="button" class="btn btn-secondary" id="copy-results-btn">
+              <span id="copy-results-label">Copy Summary</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="share-results-btn">Share</button>
+            <button type="button" class="btn btn-secondary" id="download-report-btn">Download JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         NODES & ENVIRONMENT DIAGNOSTICS
+         ==================================================================== -->
+    <section id="diagnostics" class="section-block">
+      <div class="container">
+        <div class="diagnostics-grid">
+          <!-- Server Nodes -->
+          <div class="panel-surface">
+            <div class="panel-head">
+              <div>
+                <span class="section-eyebrow">Endpoints</span>
+                <h2 class="panel-title">Testing Nodes</h2>
+              </div>
+              <button type="button" class="btn btn-ghost-sm" id="verify-servers-btn">Verify Nodes</button>
+            </div>
+
+            <div class="server-list" role="radiogroup" aria-label="Available benchmark servers">
+              <div class="server-item selected" id="server-card-cloudflare" data-server-id="cloudflare" role="radio" aria-checked="true" tabindex="0">
+                <div class="server-item-top">
+                  <div class="server-ident">
+                    <span class="server-radio" aria-hidden="true"></span>
+                    <div>
+                      <div class="server-name-line">
+                        <span class="server-name">Cloudflare Edge</span>
+                        <span class="server-tag">Anycast CDN</span>
+                      </div>
+                      <span class="server-host">speed.cloudflare.com</span>
+                    </div>
+                  </div>
+                  <div class="server-meta-right">
+                    <span class="selected-pill" id="badge-selected-cloudflare">Selected</span>
+                    <span class="reachability-text" id="status-cloudflare">Not checked</span>
+                  </div>
+                </div>
+                <p class="server-desc">
+                  Global edge network endpoint for external internet bandwidth, latency, and multi-chunk upload verification.
+                </p>
+              </div>
+
+              <div class="server-item" id="server-card-local" data-server-id="local" role="radio" aria-checked="false" tabindex="0">
+                <div class="server-item-top">
+                  <div class="server-ident">
+                    <span class="server-radio" aria-hidden="true"></span>
+                    <div>
+                      <div class="server-name-line">
+                        <span class="server-name">Local Node (Port 3001)</span>
+                        <span class="server-tag">Express</span>
+                      </div>
+                      <span class="server-host">localhost:3001</span>
+                    </div>
+                  </div>
+                  <div class="server-meta-right">
+                    <span class="selected-pill hidden" id="badge-selected-local">Selected</span>
+                    <span class="reachability-text" id="status-local">Not checked</span>
+                  </div>
+                </div>
+                <p class="server-desc">
+                  Optional Node.js/Express server for local loopback and LAN throughput benchmarking.
+                </p>
+                <div class="local-help hidden" id="local-server-help">
+                  <span>Local server unavailable. Run <code>cd server &amp;&amp; npm start</code> or switch to Cloudflare Edge.</span>
+                  <button type="button" class="btn-inline" id="retry-local-btn">Retry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connection Environment -->
+          <div class="panel-surface env-panel">
+            <div class="panel-head">
+              <div>
+                <span class="section-eyebrow">Environment</span>
+                <h2 class="panel-title">Connection Details</h2>
+              </div>
+              <button type="button" class="btn btn-ghost-sm" id="toggle-privacy-btn" aria-pressed="false">
+                <span id="privacy-toggle-label">Show IP Info</span>
+              </button>
+            </div>
+
+            <dl class="env-grid">
+              <div class="env-cell">
+                <dt>Public IP Address</dt>
+                <dd id="conn-ip">Hidden (Optional)</dd>
+              </div>
+              <div class="env-cell">
+                <dt>ISP / Edge Node</dt>
+                <dd id="conn-isp">Hidden (Optional)</dd>
+              </div>
+              <div class="env-cell">
+                <dt>Network Type</dt>
+                <dd id="conn-network-type">Detecting...</dd>
+              </div>
+              <div class="env-cell">
+                <dt>Browser</dt>
+                <dd id="conn-browser">Detecting...</dd>
+              </div>
+              <div class="env-cell">
+                <dt>Operating System</dt>
+                <dd id="conn-os">Detecting...</dd>
+              </div>
+              <div class="env-cell">
+                <dt>Selected Server</dt>
+                <dd id="conn-server">Cloudflare Edge</dd>
+              </div>
+              <div class="env-cell env-cell-wide">
+                <dt>Last Test Timestamp</dt>
+                <dd id="conn-timestamp">Not tested yet</dd>
+              </div>
+            </dl>
+
+            <p class="env-note">
+              Network identity fields are optional, queried only when requested, and never written to browser storage.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TEST HISTORY & COMPARISON
+         ==================================================================== -->
+    <section id="history" class="section-block">
+      <div class="container">
+        <div class="panel-surface">
+          <div class="history-head">
+            <div>
+              <span class="section-eyebrow">Local Storage</span>
+              <h2 class="panel-title">Test History</h2>
+            </div>
+
+            <div class="history-toolbar">
+              <div class="limit-control">
+                <label for="history-limit-select" class="toolbar-label">Show</label>
+                <select id="history-limit-select" class="toolbar-select" aria-label="Number of history records to display">
+                  <option value="10" selected>Last 10</option>
+                  <option value="20">Last 20</option>
+                  <option value="30">Last 30</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn btn-ghost-sm" id="history-sort-btn">
+                <span id="history-sort-label">Newest</span>
+              </button>
+
+              <button type="button" class="btn btn-ghost-sm" id="history-compare-btn" disabled>
+                Compare Latest 2
+              </button>
+
+              <div class="clear-wrap">
+                <button type="button" class="btn btn-ghost-danger-sm" id="clear-history-btn">Clear History</button>
+                <div class="confirm-inline hidden" id="clear-confirm-inline">
+                  <span class="confirm-prompt">Delete all?</span>
+                  <button type="button" class="btn btn-danger-xs" id="confirm-clear-btn">Confirm</button>
+                  <button type="button" class="btn btn-ghost-sm" id="cancel-clear-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-chart-box hidden" id="history-chart-box">
+            <div class="history-chart-top">
+              <span class="history-chart-label">Historical Performance Trend (Mbps)</span>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-line dl"></span>Download</span>
+                <span class="legend-item"><span class="legend-line ul"></span>Upload</span>
+              </div>
+            </div>
+            <div class="history-canvas-wrap">
+              <canvas id="history-trend-chart" aria-label="Historical speed test trend chart"></canvas>
+            </div>
+          </div>
+
+          <div class="comparison-banner hidden" id="comparison-banner" aria-live="polite">
+            <div class="comparison-head">
+              <span class="comparison-title">Run Comparison</span>
+              <button type="button" class="btn btn-ghost-sm" id="close-comparison-btn">Clear Selection</button>
+            </div>
+            <div class="comparison-grid" id="comparison-grid"></div>
+          </div>
+
+          <div class="history-empty hidden" id="history-empty">
+            <h3 class="empty-title">No benchmark runs recorded</h3>
+            <p class="empty-desc">Completed tests are saved locally in your browser so you can inspect historical trends and compare runs.</p>
+            <button type="button" class="btn btn-primary" id="empty-start-btn">Start First Test</button>
+          </div>
+
+          <div class="history-table-wrap" id="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th class="col-check">Compare</th>
+                  <th>Date &amp; Time</th>
+                  <th class="text-right">Download</th>
+                  <th class="text-right">Upload</th>
+                  <th class="text-right">Ping</th>
+                  <th>Server</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT & METHODOLOGY
+         ==================================================================== -->
+    <section id="about" class="section-block about-section">
+      <div class="container">
+        <div class="about-head">
+          <span class="section-eyebrow">Methodology</span>
+          <h2 class="section-title">How Measurements Are Computed</h2>
+          <p class="section-desc">
+            Every figure comes directly from browser timing APIs, ReadableStream byte counters, and acknowledged HTTP requests.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>Latency &amp; RFC-1889 Jitter</h3>
+            <p>
+              Executes sequential cache-busted probes, discards the first connection warm-up RTT, and calculates mean round-trip latency, inter-probe jitter, and probe loss ratio.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <h3>Streams API &amp; Adaptive Upload</h3>
+            <p>
+              Meters download streams via <code>response.body.getReader()</code> across single or concurrent flows while discarding slow-start ramp-up, paired with server-acknowledged adaptive upload chunks.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <h3>Local-Only Persistence</h3>
+            <p>
+              Benchmark history lives exclusively inside <code>localStorage</code>. Public IP and Edge PoP metadata are hidden by default and never stored or transmitted to third parties.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="dev-info">
-    <div class="dev-info-inner">
-      <span class="dev-tag">&gt; BUILT_BY <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="dev-name">AYAZ ATHAR</a></span>
-      <div class="dev-links">
-        <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" title="GitHub">
-          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-          </svg>
-          GITHUB
-        </a>
-        <span class="sep">/</span>
-        <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" title="LinkedIn">
-          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45A1.45 1.45 0 0 0 6.46 5.86a1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/>
-          </svg>
-          LINKEDIN
-        </a>
-        <span class="sep">/</span>
-        <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" title="Instagram">
-          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-          INSTAGRAM
-        </a>
-        <span class="sep">/</span>
-        <a href="mailto:ayaz.athar.44@gmail.com" title="Email">
-          <svg class="dev-icon-footer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-          EMAIL
-        </a>
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">SpeedTest</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span>Designed &amp; Developed by <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="footer-author">Ayaz Athar</a></span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span>&copy; 2026 MIT License</span>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-links">
+          <a href="https://github.com/ayaz-athar/SpeedTest" target="_blank" rel="noopener noreferrer" aria-label="SpeedTest Repository">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="6" y1="3" x2="6" y2="15"/>
+              <circle cx="18" cy="6" r="3"/>
+              <circle cx="6" cy="18" r="3"/>
+              <path d="M18 9a9 9 0 0 1-9 9"/>
+            </svg>
+            <span>Repository</span>
+          </a>
+          <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" aria-label="Ayaz Athar on GitHub">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://linkedin.com/in/ayazathar" target="_blank" rel="noopener noreferrer" aria-label="Ayaz Athar on LinkedIn">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.45 1.45 0 0 0 1.45-1.45A1.45 1.45 0 0 0 6.46 5.86a1.45 1.45 0 0 0-1.45 1.45 1.45 1.45 0 0 0 1.45 1.45m1.37 9.74v-8.37H5.09v8.37h2.74z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://instagram.com/_ayazathar" target="_blank" rel="noopener noreferrer" aria-label="Ayaz Athar on Instagram">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a href="mailto:ayaz.athar.44@gmail.com" aria-label="Email Ayaz Athar">
+            <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Email</span>
+          </a>
+        </div>
+
+        <div class="footer-bmc">
+          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ayazathar" data-color="#000000" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
+        </div>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=3.3"></script>
+  <!-- ======================================================================
+       SETTINGS MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Preferences</span>
+          <h2 id="settings-modal-title" class="modal-title">Benchmark Settings</h2>
+        </div>
+        <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close settings">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3 class="settings-subtitle">Privacy &amp; Display</h3>
+          <label class="setting-row">
+            <span>
+              <strong>Show Network Identity (IP / Edge PoP)</strong>
+              <small>Fetch public IP &amp; edge node info when using Cloudflare Edge. Never saved locally.</small>
+            </span>
+            <input type="checkbox" id="setting-show-ip" class="toggle-input">
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>Elevated Border Contrast</strong>
+              <small>Slightly sharpen borders and deepen canvas contrast for dark-room environments.</small>
+            </span>
+            <input type="checkbox" id="setting-high-contrast" class="toggle-input">
+          </label>
+
+          <label class="setting-row">
+            <span>
+              <strong>History Display Limit</strong>
+              <small>Maximum runs displayed in the table and trend chart.</small>
+            </span>
+            <select id="setting-history-limit" class="toolbar-select">
+              <option value="10">10 runs</option>
+              <option value="20">20 runs</option>
+              <option value="30">30 runs</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-subtitle-row">
+            <h3 class="settings-subtitle">Quality Rating Thresholds (Mbps / ms)</h3>
+            <button type="button" class="btn-inline" id="reset-thresholds-btn">Reset Defaults</button>
+          </div>
+          <p class="settings-note">Customize minimum download/upload Mbps and maximum ping ms used to rate connection quality.</p>
+
+          <div class="thresholds-table">
+            <div class="threshold-row threshold-head">
+              <span>Tier</span>
+              <span>Min Down</span>
+              <span>Min Up</span>
+              <span>Max Ping</span>
+            </div>
+            <div class="threshold-row">
+              <span class="tier-name tier-excellent">Excellent</span>
+              <input type="number" id="th-excellent-down" min="1" max="10000" aria-label="Excellent minimum download Mbps">
+              <input type="number" id="th-excellent-up" min="1" max="10000" aria-label="Excellent minimum upload Mbps">
+              <input type="number" id="th-excellent-ping" min="1" max="2000" aria-label="Excellent maximum ping ms">
+            </div>
+            <div class="threshold-row">
+              <span class="tier-name tier-very-good">Very Good</span>
+              <input type="number" id="th-verygood-down" min="1" max="10000" aria-label="Very Good minimum download Mbps">
+              <input type="number" id="th-verygood-up" min="1" max="10000" aria-label="Very Good minimum upload Mbps">
+              <input type="number" id="th-verygood-ping" min="1" max="2000" aria-label="Very Good maximum ping ms">
+            </div>
+            <div class="threshold-row">
+              <span class="tier-name tier-good">Good</span>
+              <input type="number" id="th-good-down" min="1" max="10000" aria-label="Good minimum download Mbps">
+              <input type="number" id="th-good-up" min="1" max="10000" aria-label="Good minimum upload Mbps">
+              <input type="number" id="th-good-ping" min="1" max="2000" aria-label="Good maximum ping ms">
+            </div>
+            <div class="threshold-row">
+              <span class="tier-name tier-average">Average</span>
+              <input type="number" id="th-average-down" min="1" max="10000" aria-label="Average minimum download Mbps">
+              <input type="number" id="th-average-up" min="1" max="10000" aria-label="Average minimum upload Mbps">
+              <input type="number" id="th-average-ping" min="1" max="2000" aria-label="Average maximum ping ms">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="save-settings-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-banner hidden" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=5.0" defer></script>
 </body>
 </html>
