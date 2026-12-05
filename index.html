@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="midnight">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SpeedTest — Precision internet performance diagnostics measuring latency, jitter, download, and upload throughput in real time.">
-  <meta name="theme-color" content="#0B0D0C">
+  <meta name="description" content="Pulse — Precision internet performance diagnostics measuring latency, jitter, download, and upload throughput in real time.">
+  <meta name="theme-color" content="#f7f7fa">
   <meta name="author" content="Ayaz Athar">
 
-  <title>SpeedTest — Network Performance Diagnostics</title>
+  <title>Pulse — Internet Speed Test</title>
 
   <!-- Minimal Instrument SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D0C' stroke='%2329312B' stroke-width='2'/%3E%3Cpath d='M16 44 A 22 22 0 1 1 48 44' fill='none' stroke='%2329312B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 44 A 22 22 0 0 1 44 16' fill='none' stroke='%23B5E48C' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='34' r='3.5' fill='%23B5E48C'/%3E%3C/svg%3E">
+  <link rel="icon" href="pulse.svg" type="image/svg+xml">
 
   <!-- Single Consistent Primary Typeface: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=5.0">
+  <link rel="stylesheet" href="style.css?v=6.0">
 </head>
 <body>
   <a class="skip-link" href="#test">Skip to speed test</a>
@@ -27,23 +27,15 @@
        ====================================================================== -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#test" class="brand" aria-label="SpeedTest Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <rect x="0.75" y="0.75" width="26.5" height="26.5" rx="7" fill="#111513" stroke="#29312B" stroke-width="1.5"/>
-            <path d="M7.5 18.8A8.2 8.2 0 1 1 20.5 18.8" stroke="#29312B" stroke-width="2" stroke-linecap="round"/>
-            <path d="M7.5 18.8A8.2 8.2 0 0 1 18.2 7" stroke="#B5E48C" stroke-width="2" stroke-linecap="round"/>
-            <path d="M14 14L18.5 9.5" stroke="#F0F2ED" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="14" cy="14" r="1.6" fill="#B5E48C"/>
-          </svg>
-        </span>
-        <span class="brand-name">SpeedTest</span>
+      <a href="#test" class="brand" aria-label="Pulse home">
+        <span class="brand-mark"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l3-8 4 15 3-10 2 3h4"/></svg></span>
+        <span class="brand-name">Pulse</span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
-        <a href="#test" class="nav-link active" data-nav="test">Test</a>
-        <a href="#history" class="nav-link" data-nav="history">History</a>
-        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#test" class="nav-link active" data-nav="test"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 13l4-5M6 18h12"/></svg> Speed test</a>
+        <a href="#history" class="nav-link" data-nav="history"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> History</a>
+        <a href="#about" class="nav-link" data-nav="about"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5m0-9v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> About</a>
       </nav>
 
       <div class="header-actions">
@@ -52,9 +44,6 @@
           <span class="net-label" id="nav-status-text">Online</span>
         </div>
 
-        <div class="header-bmc">
-          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ayazathar" data-color="#000000" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
-        </div>
 
         <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Settings" title="Settings">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -79,9 +68,9 @@
 
     <div class="mobile-nav hidden" id="mobile-nav" aria-label="Mobile Navigation">
       <div class="container mobile-nav-inner">
-        <a href="#test" class="mobile-nav-link" data-nav="test">Test</a>
-        <a href="#history" class="mobile-nav-link" data-nav="history">History</a>
-        <a href="#about" class="mobile-nav-link" data-nav="about">About</a>
+        <a href="#test" class="mobile-nav-link" data-nav="test"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0M12 13l4-5M6 18h12"/></svg> Speed test</a>
+        <a href="#history" class="mobile-nav-link" data-nav="history"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> History</a>
+        <a href="#about" class="mobile-nav-link" data-nav="about"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v5m0-9v.1M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> About</a>
         <div class="mobile-nav-meta">
           <span>Network Status</span>
           <span id="mobile-status-text">Online</span>
@@ -96,309 +85,252 @@
          ==================================================================== -->
     <section id="test" class="test-workspace" aria-label="Speed Test">
       <div class="container">
-        <!-- Restrained Introduction + Active Configuration Bar -->
-        <div class="workspace-header">
-          <div class="workspace-intro">
-            <h1 class="workspace-title">Network Performance</h1>
-            <p class="workspace-subtitle">
-              Measure genuine round-trip latency, jitter, download, and upload throughput against edge or local endpoints.
-            </p>
+        <div id="console-frame" class="test-hero" data-state="idle">
+          <canvas id="signal-landscape" aria-hidden="true"></canvas>
+          <div class="hero-content">
+            <div class="hero-status" role="status"><i class="stage-dot" id="stage-dot"></i><span id="phase-badge">Ready to test</span></div>
+            <h1>Internet speed test<span>.</span></h1>
+            <p class="hero-description">Measure your download, upload, and latency in real time.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="run-test-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 10 7-10 7z"/></svg><span id="run-btn-label">Start test</span></button>
+              <button type="button" class="btn btn-secondary hidden" id="cancel-test-btn">Stop test</button>
+              <a href="#results-dashboard" class="result-link">View results <span aria-hidden="true">↓</span></a>
+              <span class="time-hint"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> About 20 seconds</span>
+            </div>
+            <div class="progress-wrap" aria-hidden="true">
+              <div class="progress-track"><div class="progress-fill" id="phase-progress-fill"></div></div>
+              <div class="progress-meta"><span id="progress-stage-label"></span><span id="progress-percent-label"></span></div>
+            </div>
           </div>
+          <div class="gauge-stage" id="gauge-stage">
+            <svg class="gauge-svg" viewBox="0 0 380 330" role="img" aria-labelledby="gauge-a11y-title">
+              <title id="gauge-a11y-title">Precision speedometer gauge from 0 to 1000 Mbps</title>
+              <defs>
+                <linearGradient id="downloadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#9474ff"/>
+                  <stop offset="100%" stop-color="#d3beff"/>
+                </linearGradient>
 
-          <div class="workspace-controls">
-            <div class="segmented-control" role="group" aria-label="Connection stream mode">
-              <button type="button" class="segment-btn active" id="mode-multi" data-mode="multi" aria-pressed="true">
-                Multi-Stream
-              </button>
-              <button type="button" class="segment-btn" id="mode-single" data-mode="single" aria-pressed="false">
-                Single-Stream
-              </button>
+                <linearGradient id="uploadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#64bbd9"/>
+                  <stop offset="100%" stop-color="#9474ff"/>
+                </linearGradient>
+
+                <radialGradient id="dialInnerShade" cx="50%" cy="52%" r="48%">
+                  <stop offset="0%" stop-color="#30283e" stop-opacity="0.7"/>
+                  <stop offset="78%" stop-color="#111513" stop-opacity="0.25"/>
+                  <stop offset="100%" stop-color="#0B0D0C" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Subtle Dial Face Shading -->
+              <circle cx="190" cy="174" r="118" fill="url(#dialInnerShade)" class="dial-face-circle"/>
+
+              <!-- Outer Precision Bezel Hairline (270 deg, r=141) -->
+              <path
+                d="M 90.30 273.70 A 141 141 0 1 1 289.70 273.70"
+                fill="none"
+                stroke="#59516e"
+                stroke-width="1"
+                stroke-linecap="round"
+              />
+
+              <!-- Inner Reference Hairline (270 deg, r=100) -->
+              <path
+                d="M 119.29 244.71 A 100 100 0 1 1 260.71 244.71"
+                fill="none"
+                stroke="#4b435e"
+                stroke-width="1"
+                stroke-dasharray="2 5"
+              />
+
+              <!-- Recessed Track (270 deg, r=118) -->
+              <path
+                d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
+                fill="none"
+                class="gauge-track-bg"
+                stroke-width="12"
+                stroke-linecap="round"
+              />
+
+              <!-- Active Progress Arc (circumference 270/360 * 2*PI*118 = 556.06) -->
+              <path
+                id="gauge-progress-arc"
+                d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
+                fill="none"
+                stroke="url(#downloadArcGradient)"
+                stroke-width="12"
+                stroke-linecap="round"
+                stroke-dasharray="556.06"
+                stroke-dashoffset="556.06"
+              />
+
+              <!-- Subtle Ping Probe Ring -->
+              <circle
+                id="gauge-ping-ring"
+                cx="190"
+                cy="174"
+                r="80"
+                fill="none"
+                stroke="#d3beff"
+                stroke-width="1.25"
+                opacity="0"
+              />
+
+              <!-- Dynamically Generated Calibration Ticks & Labels -->
+              <g id="gauge-ticks" class="gauge-ticks"></g>
+              <g id="gauge-labels" class="gauge-labels"></g>
+
+              <!-- Rotating scale pointer -->
+              <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 190 174)">
+                <path d="M185 71 L190 51 L195 71 Z" fill="#fff"/>
+              </g>
+            </svg>
+
+            <!-- Central Readout -->
+            <div class="gauge-readout">
+              <span class="readout-tag" id="readout-mode-pill">Idle</span>
+              <div class="speed-number-row">
+                <span id="speed-number" class="speed-number">0.00</span>
+              </div>
+              <div class="speed-unit-row">
+                <span class="unit-dir" id="unit-direction" aria-hidden="true"></span>
+                <span class="speed-unit-label" id="speed-unit-label">Mbps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert-banner hidden" id="terminal-alert" role="alert">
+          <div class="alert-content">
+            <svg class="icon-sm alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="alert-message">Unable to reach test server.</span>
+          </div>
+          <div class="alert-actions">
+            <button type="button" class="btn-inline" id="alert-retry-btn">Retry</button>
+            <button type="button" class="btn-inline" id="alert-switch-btn">Switch Server</button>
+            <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss error">&times;</button>
+          </div>
+        </div>
+        <div class="overview-heading"><h2>Live metrics</h2><a href="#history"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg> Test history <span aria-hidden="true">↗</span></a></div>
+        <div class="core-metrics-grid">
+          <article class="metric-tile" id="card-download">
+            <div class="metric-tile-head">
+              <span class="metric-label"><span class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></span>Download</span>
+              <span class="metric-badge hidden" id="download-state-tag">Live</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="download-value">—</span>
+              <span class="metric-unit">Mbps</span>
+            </div>
+            <p class="metric-sub" id="download-desc">Downstream speed</p>
+          </article>
+
+          <article class="metric-tile" id="card-upload">
+            <div class="metric-tile-head">
+              <span class="metric-label"><span class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></span>Upload</span>
+              <span class="metric-badge hidden" id="upload-state-tag">Live</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="upload-value">—</span>
+              <span class="metric-unit">Mbps</span>
+            </div>
+            <p class="metric-sub" id="upload-desc">Upstream speed</p>
+          </article>
+
+          <article class="metric-tile" id="card-ping">
+            <div class="metric-tile-head">
+              <span class="metric-label"><span class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 9-13h-7z"/></svg></span>Ping</span>
+              <span class="metric-badge hidden" id="ping-state-tag">Live</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="ping-value">—</span>
+              <span class="metric-unit">ms</span>
+            </div>
+            <p class="metric-sub" id="ping-desc">Round-trip latency</p>
+          </article>
+
+          <article class="metric-tile" id="card-jitter">
+            <div class="metric-tile-head">
+              <span class="metric-label"><span class="metric-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l3-8 4 14 3-10 2 4h4"/></svg></span>Jitter</span>
+              <span class="metric-badge hidden" id="jitter-state-tag">Live</span>
+            </div>
+            <div class="metric-val-row">
+              <span class="metric-val" id="jitter-value">—</span>
+              <span class="metric-unit" id="jitter-unit">ms</span>
+            </div>
+            <p class="metric-sub" id="jitter-desc">Latency variation</p>
+          </article>
+        </div>
+        <div class="dashboard-grid">
+          <div class="chart-panel">
+            <div class="chart-head">
+              <div class="chart-title-wrap">
+                <h2 class="chart-title">Throughput over time</h2>
+                <span class="chart-subtitle" id="chart-subtitle">Download and upload speeds in Mbps</span>
+              </div>
+
+              <div class="chart-tabs" role="tablist" aria-label="Chart series filter">
+                <button type="button" class="chart-tab active" data-chart-view="both" role="tab" aria-selected="true">Both</button>
+                <button type="button" class="chart-tab" data-chart-view="download" role="tab" aria-selected="false">Download</button>
+                <button type="button" class="chart-tab" data-chart-view="upload" role="tab" aria-selected="false">Upload</button>
+              </div>
             </div>
 
+            <div class="chart-canvas-wrap" id="live-chart-wrap">
+              <canvas id="live-speed-chart" aria-label="Real-time throughput graph over elapsed time"></canvas>
+              <div class="chart-empty" id="chart-empty-overlay">
+                <span class="empty-chart-label"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13h4l3-8 4 15 3-10 2 3h4"/></svg> <span>Waiting for samples</span></span>
+              </div>
+              <div class="chart-tooltip hidden" id="live-chart-tooltip" role="status"></div>
+            </div>
+
+            <div class="chart-foot">
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-line dl"></span>Download</span>
+                <span class="legend-item"><span class="legend-line ul"></span>Upload</span>
+              </div>
+              <div class="chart-stats">
+                <span>Peak: <strong id="chart-peak-val">N/A</strong></span>
+                <span aria-hidden="true">&middot;</span>
+                <span>Samples: <strong id="chart-sample-count">0</strong></span>
+              </div>
+            </div>
+          </div>
+          <section class="config-panel panel-surface" aria-labelledby="config-title">
+            <h2 id="config-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8m4 0h4M4 17h2m4 0h10M12 4v6M6 14v6"/></svg> Test configuration</h2>
+            <label class="field-title" for="server-select">Test server</label>
             <div class="node-select-wrap">
-              <label for="server-select" class="sr-only">Testing Server</label>
-              <span class="node-select-dot" aria-hidden="true"></span>
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2c6 5 6 15 0 20-6-5-6-15 0-20M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/></svg>
               <select id="server-select" class="node-select" aria-label="Select testing server">
                 <option value="cloudflare" selected>Cloudflare Edge</option>
                 <option value="local">Local Node (3001)</option>
               </select>
             </div>
-          </div>
-        </div>
-
-        <!-- Primary Benchmark Surface -->
-        <div class="console-surface" id="console-frame" data-state="idle">
-          <!-- Stage Status & Step Indicator Strip -->
-          <div class="stage-bar">
-            <div class="stage-status-left" aria-live="polite">
-              <span class="stage-dot" id="stage-dot" aria-hidden="true"></span>
-              <span class="stage-badge" id="phase-badge">Ready</span>
-              <span class="stage-status-text" id="phase-status-text">Ready to measure connection performance</span>
+            <span class="field-title">Connection mode</span>
+            <div class="segmented-control" role="group" aria-label="Connection stream mode">
+              <button type="button" class="segment-btn active" id="mode-multi" data-mode="multi" aria-pressed="true">
+                Multi-stream
+              </button>
+              <button type="button" class="segment-btn" id="mode-single" data-mode="single" aria-pressed="false">
+                Single-stream
+              </button>
             </div>
-
-            <ol class="stage-stepper" id="stage-stepper" aria-label="Test stages">
-              <li class="step-item" data-step="init" title="1. Initializing connection"><span>1</span> Init</li>
-              <li class="step-item" data-step="ping" title="2. Measuring latency"><span>2</span> Ping</li>
-              <li class="step-item" data-step="jitter" title="3. Measuring jitter"><span>3</span> Jitter</li>
-              <li class="step-item" data-step="download" title="4. Testing download speed"><span>4</span> Down</li>
-              <li class="step-item" data-step="upload" title="5. Testing upload speed"><span>5</span> Up</li>
-              <li class="step-item" data-step="calc" title="6. Calculating results"><span>6</span> Calc</li>
-              <li class="step-item" data-step="done" title="7. Displaying final results"><span>7</span> Final</li>
-            </ol>
-          </div>
-
-          <!-- Inline Error Alert Banner -->
-          <div class="alert-banner hidden" id="terminal-alert" role="alert">
-            <div class="alert-content">
-              <svg class="icon-sm alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="8" x2="12" y2="12"/>
-                <line x1="12" y1="16" x2="12.01" y2="16"/>
-              </svg>
-              <span id="alert-message">Unable to reach test server.</span>
-            </div>
-            <div class="alert-actions">
-              <button type="button" class="btn-inline" id="alert-retry-btn">Retry</button>
-              <button type="button" class="btn-inline" id="alert-switch-btn">Switch Server</button>
-              <button type="button" class="alert-close" id="alert-close" aria-label="Dismiss error">&times;</button>
-            </div>
-          </div>
-
-          <!-- Two-Column Instrument Layout -->
-          <div class="console-grid">
-            <!-- LEFT: Precision SVG Speedometer & Action Controls -->
-            <div class="instrument-col">
-              <div class="gauge-stage" id="gauge-stage">
-                <svg class="gauge-svg" viewBox="0 0 380 330" role="img" aria-labelledby="gauge-a11y-title">
-                  <title id="gauge-a11y-title">Precision speedometer gauge from 0 to 1000 Mbps</title>
-                  <defs>
-                    <linearGradient id="downloadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#8FCB67"/>
-                      <stop offset="100%" stop-color="#B5E48C"/>
-                    </linearGradient>
-
-                    <linearGradient id="uploadArcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#6F786F"/>
-                      <stop offset="100%" stop-color="#8FCB67"/>
-                    </linearGradient>
-
-                    <radialGradient id="dialInnerShade" cx="50%" cy="52%" r="48%">
-                      <stop offset="0%" stop-color="#171C19" stop-opacity="0.7"/>
-                      <stop offset="78%" stop-color="#111513" stop-opacity="0.25"/>
-                      <stop offset="100%" stop-color="#0B0D0C" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-
-                  <!-- Subtle Dial Face Shading -->
-                  <circle cx="190" cy="174" r="118" fill="url(#dialInnerShade)" class="dial-face-circle"/>
-
-                  <!-- Outer Precision Bezel Hairline (270 deg, r=141) -->
-                  <path
-                    d="M 90.30 273.70 A 141 141 0 1 1 289.70 273.70"
-                    fill="none"
-                    stroke="#29312B"
-                    stroke-width="1"
-                    stroke-linecap="round"
-                  />
-
-                  <!-- Inner Reference Hairline (270 deg, r=100) -->
-                  <path
-                    d="M 119.29 244.71 A 100 100 0 1 1 260.71 244.71"
-                    fill="none"
-                    stroke="#1D2420"
-                    stroke-width="1"
-                    stroke-dasharray="2 5"
-                  />
-
-                  <!-- Recessed Track (270 deg, r=118) -->
-                  <path
-                    d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
-                    fill="none"
-                    class="gauge-track-bg"
-                    stroke-width="12"
-                    stroke-linecap="round"
-                  />
-
-                  <!-- Active Progress Arc (circumference 270/360 * 2*PI*118 = 556.06) -->
-                  <path
-                    id="gauge-progress-arc"
-                    d="M 106.56 257.44 A 118 118 0 1 1 273.44 257.44"
-                    fill="none"
-                    stroke="url(#downloadArcGradient)"
-                    stroke-width="12"
-                    stroke-linecap="round"
-                    stroke-dasharray="556.06"
-                    stroke-dashoffset="556.06"
-                  />
-
-                  <!-- Subtle Ping Probe Ring -->
-                  <circle
-                    id="gauge-ping-ring"
-                    cx="190"
-                    cy="174"
-                    r="80"
-                    fill="none"
-                    stroke="#B5E48C"
-                    stroke-width="1.25"
-                    opacity="0"
-                  />
-
-                  <!-- Dynamically Generated Calibration Ticks & Labels -->
-                  <g id="gauge-ticks" class="gauge-ticks"></g>
-                  <g id="gauge-labels" class="gauge-labels"></g>
-
-                  <!-- Tapered Instrument Needle (Pivot at 190, 174) -->
-                  <g id="gauge-needle" class="gauge-needle" transform="rotate(-135 190 174)">
-                    <polygon points="187.4,190 189.1,68 190.9,68 192.6,190" fill="#F0F2ED"/>
-                    <circle cx="190" cy="174" r="11.5" fill="#171C19" stroke="#29312B" stroke-width="1.75"/>
-                    <circle cx="190" cy="174" r="3.8" fill="#B5E48C"/>
-                  </g>
-                </svg>
-
-                <!-- Central Readout -->
-                <div class="gauge-readout">
-                  <span class="readout-tag" id="readout-mode-pill">Idle</span>
-                  <div class="speed-number-row">
-                    <span id="speed-number" class="speed-number">0.00</span>
-                  </div>
-                  <div class="speed-unit-row">
-                    <span class="unit-dir" id="unit-direction" aria-hidden="true"></span>
-                    <span class="speed-unit-label" id="speed-unit-label">Mbps</span>
-                  </div>
-                </div>
+            <div class="telemetry-meta-strip">
+              <div class="meta-cell" title="Measured HTTP ping-probe failure ratio">
+                <span class="meta-key">Probe Loss</span>
+                <span class="meta-val"><span id="loss-value">—</span><span id="loss-unit"></span></span>
               </div>
-
-              <div class="instrument-footer">
-                <div class="progress-wrap" aria-hidden="true">
-                  <div class="progress-track">
-                    <div class="progress-fill" id="phase-progress-fill"></div>
-                  </div>
-                  <div class="progress-meta">
-                    <span id="progress-stage-label">Standby</span>
-                    <span id="progress-percent-label">0%</span>
-                  </div>
-                </div>
-
-                <div class="action-row">
-                  <button type="button" class="btn btn-primary btn-run" id="run-test-btn">
-                    <span id="run-btn-label">Start Test</span>
-                  </button>
-
-                  <button type="button" class="btn btn-secondary hidden" id="cancel-test-btn">
-                    <span>Stop</span>
-                  </button>
-                </div>
+              <div class="meta-sep" aria-hidden="true"></div>
+              <div class="meta-cell" title="Derived from RTT jitter and steady-state throughput consistency">
+                <span class="meta-key">Stability</span>
+                <span class="meta-val" id="stability-value">—</span>
               </div>
             </div>
-
-            <!-- RIGHT: Core Telemetry Metrics + Live Throughput Chart -->
-            <div class="metrics-col">
-              <!-- Four Core Metrics (Download, Upload, Ping, Jitter) -->
-              <div class="core-metrics-grid">
-                <article class="metric-tile" id="card-download">
-                  <div class="metric-tile-head">
-                    <span class="metric-label">Download</span>
-                    <span class="metric-badge hidden" id="download-state-tag">Live</span>
-                  </div>
-                  <div class="metric-val-row">
-                    <span class="metric-val" id="download-value">—</span>
-                    <span class="metric-unit">Mbps</span>
-                  </div>
-                  <p class="metric-sub" id="download-desc">Ready to test</p>
-                </article>
-
-                <article class="metric-tile" id="card-upload">
-                  <div class="metric-tile-head">
-                    <span class="metric-label">Upload</span>
-                    <span class="metric-badge hidden" id="upload-state-tag">Live</span>
-                  </div>
-                  <div class="metric-val-row">
-                    <span class="metric-val" id="upload-value">—</span>
-                    <span class="metric-unit">Mbps</span>
-                  </div>
-                  <p class="metric-sub" id="upload-desc">Ready to test</p>
-                </article>
-
-                <article class="metric-tile" id="card-ping">
-                  <div class="metric-tile-head">
-                    <span class="metric-label">Ping</span>
-                    <span class="metric-badge hidden" id="ping-state-tag">Live</span>
-                  </div>
-                  <div class="metric-val-row">
-                    <span class="metric-val" id="ping-value">—</span>
-                    <span class="metric-unit">ms</span>
-                  </div>
-                  <p class="metric-sub" id="ping-desc">Round-trip latency</p>
-                </article>
-
-                <article class="metric-tile" id="card-jitter">
-                  <div class="metric-tile-head">
-                    <span class="metric-label">Jitter</span>
-                    <span class="metric-badge hidden" id="jitter-state-tag">Live</span>
-                  </div>
-                  <div class="metric-val-row">
-                    <span class="metric-val" id="jitter-value">—</span>
-                    <span class="metric-unit" id="jitter-unit">ms</span>
-                  </div>
-                  <p class="metric-sub" id="jitter-desc">RFC-1889 variance</p>
-                </article>
-              </div>
-
-              <!-- Secondary Precision Strip -->
-              <div class="telemetry-meta-strip">
-                <div class="meta-cell" title="Measured HTTP ping-probe failure ratio">
-                  <span class="meta-key">Probe Loss</span>
-                  <span class="meta-val"><span id="loss-value">N/A</span><span id="loss-unit"></span></span>
-                </div>
-                <div class="meta-sep" aria-hidden="true"></div>
-                <div class="meta-cell" title="Derived from RTT jitter and steady-state throughput consistency">
-                  <span class="meta-key">Stability</span>
-                  <span class="meta-val" id="stability-value">N/A</span>
-                </div>
-                <div class="meta-sep" aria-hidden="true"></div>
-                <div class="meta-cell">
-                  <span class="meta-key">Active Node</span>
-                  <span class="meta-val" id="active-node-label">Cloudflare Edge</span>
-                </div>
-              </div>
-
-              <!-- Real-Time Throughput Visualization -->
-              <div class="chart-panel">
-                <div class="chart-head">
-                  <div class="chart-title-wrap">
-                    <h2 class="chart-title">Throughput Over Time</h2>
-                    <span class="chart-subtitle" id="chart-subtitle">10 Hz sample window</span>
-                  </div>
-
-                  <div class="chart-tabs" role="tablist" aria-label="Chart series filter">
-                    <button type="button" class="chart-tab active" data-chart-view="both" role="tab" aria-selected="true">Both</button>
-                    <button type="button" class="chart-tab" data-chart-view="download" role="tab" aria-selected="false">Download</button>
-                    <button type="button" class="chart-tab" data-chart-view="upload" role="tab" aria-selected="false">Upload</button>
-                  </div>
-                </div>
-
-                <div class="chart-canvas-wrap" id="live-chart-wrap">
-                  <canvas id="live-speed-chart" aria-label="Real-time throughput graph over elapsed time"></canvas>
-                  <div class="chart-empty" id="chart-empty-overlay">
-                    <span>Run a test to plot live download and upload throughput samples</span>
-                  </div>
-                  <div class="chart-tooltip hidden" id="live-chart-tooltip" role="status"></div>
-                </div>
-
-                <div class="chart-foot">
-                  <div class="chart-legend">
-                    <span class="legend-item"><span class="legend-line dl"></span>Download (Mbps)</span>
-                    <span class="legend-item"><span class="legend-line ul"></span>Upload (Mbps)</span>
-                  </div>
-                  <div class="chart-stats">
-                    <span>Peak: <strong id="chart-peak-val">N/A</strong></span>
-                    <span aria-hidden="true">&middot;</span>
-                    <span>Samples: <strong id="chart-sample-count">0</strong></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          </section>
         </div>
       </div>
     </section>
@@ -782,7 +714,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <span class="footer-brand">SpeedTest</span>
+        <span class="footer-brand">Pulse</span>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
         <span>Designed &amp; Developed by <a href="https://github.com/ayaz-athar" target="_blank" rel="noopener noreferrer" class="footer-author">Ayaz Athar</a></span>
         <span class="footer-sep" aria-hidden="true">&middot;</span>
@@ -827,9 +759,7 @@
           </a>
         </div>
 
-        <div class="footer-bmc">
-          <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="ayazathar" data-color="#000000" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#ffffff" data-font-color="#ffffff" data-coffee-color="#FFDD00" ></script>
-        </div>
+        <a class="support-link" href="https://www.buymeacoffee.com/ayazathar" target="_blank" rel="noopener noreferrer">Buy me a coffee ↗</a>
       </div>
     </div>
   </footer>
@@ -866,7 +796,7 @@
           <label class="setting-row">
             <span>
               <strong>Elevated Border Contrast</strong>
-              <small>Slightly sharpen borders and deepen canvas contrast for dark-room environments.</small>
+              <small>Increase the contrast of panel borders and secondary text.</small>
             </span>
             <input type="checkbox" id="setting-high-contrast" class="toggle-input">
           </label>
@@ -935,6 +865,7 @@
   <!-- Toast Notification -->
   <div class="toast-banner hidden" id="toast-banner" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=5.0" defer></script>
+  <script src="script.js?v=6.0" defer></script>
+  <script src="landscape.js" defer></script>
 </body>
 </html>

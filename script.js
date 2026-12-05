@@ -22,7 +22,6 @@
   const UPLOAD_WINDOW_MS = 5200;
   const MAX_DOWNLOAD_BYTES_CAP = 160 * 1024 * 1024;
 
-  const STAGE_ORDER = ['init', 'ping', 'jitter', 'download', 'upload', 'calc', 'done'];
 
   const GAUGE_SCALE_POINTS = [
     { val: 0, frac: 0.000 },
@@ -272,12 +271,8 @@
      5. Theme & Browser Environment Detection
      ======================================================================== */
   function applyTheme() {
-    const theme = state.settings.highContrast ? 'high-contrast' : 'midnight';
+    const theme = state.settings.highContrast ? 'high-contrast' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', state.settings.highContrast ? '#060807' : '#0B0D0C');
-    }
   }
 
   function detectBrowserInfo() {
@@ -356,7 +351,6 @@
     if (browserEl) browserEl.textContent = detectBrowserInfo();
     if (osEl) osEl.textContent = detectOSInfo();
     if (serverEl) serverEl.textContent = `${server.displayName} (${server.type})`;
-    setText('active-node-label', server.displayName);
 
     if (timestampIso && tsEl) {
       tsEl.textContent = new Date(timestampIso).toLocaleString();
@@ -485,7 +479,7 @@
       line.setAttribute('y1', (GAUGE_CY - rInner * Math.cos(rad)).toFixed(2));
       line.setAttribute('x2', (GAUGE_CX + rOuter * Math.sin(rad)).toFixed(2));
       line.setAttribute('y2', (GAUGE_CY - rOuter * Math.cos(rad)).toFixed(2));
-      line.setAttribute('stroke', isMajor ? '#4E5850' : '#2C342E');
+      line.setAttribute('stroke', isMajor ? '#a89ab9' : '#685b77');
       line.setAttribute('stroke-width', isMajor ? '1.6' : '1');
       line.setAttribute('stroke-linecap', 'round');
 
@@ -531,9 +525,9 @@
     for (let i = 0; i < gaugeTicks.length; i++) {
       const t = gaugeTicks[i];
       if (fraction > 0.005 && t.frac <= fraction + 0.004) {
-        t.el.setAttribute('stroke', t.isMajor ? '#B5E48C' : '#6A8F52');
+        t.el.setAttribute('stroke', t.isMajor ? '#d1bfff' : '#a58bc4');
       } else {
-        t.el.setAttribute('stroke', t.isMajor ? '#4E5850' : '#2C342E');
+        t.el.setAttribute('stroke', t.isMajor ? '#a89ab9' : '#685b77');
       }
     }
 
@@ -623,21 +617,19 @@
       const totalSamples = state.downloadSamples.length + state.uploadSamples.length;
 
       if (countEl) countEl.textContent = String(totalSamples);
-      if (overlay) overlay.classList.toggle('hidden', totalSamples > 0);
-
       const allVisible = [...dl, ...ul];
-      if (allVisible.length === 0) {
-        if (peakEl) peakEl.textContent = totalSamples > 0 ? 'Switch view' : 'N/A';
-        return;
+      if (overlay) {
+        overlay.classList.toggle('hidden', allVisible.length > 0);
+        const label = overlay.querySelector('.empty-chart-label span');
+        if (label) label.textContent = totalSamples && !allVisible.length
+          ? 'No samples in this view'
+          : 'Waiting for samples';
       }
-
-      const rawMaxSpeed = Math.max(...allVisible.map(p => p.mbps), 10);
-      const maxSpeed = niceCeil(rawMaxSpeed * 1.15);
-      const maxTime = Math.max(...allVisible.map(p => p.t), 1);
-
+      const maxSpeed = allVisible.length ? niceCeil(Math.max(...allVisible.map(p => p.mbps), 10) * 1.15) : 100;
+      const maxTime = allVisible.length ? Math.max(...allVisible.map(p => p.t), 1) : 6;
       if (peakEl) {
-        const trueMax = Math.max(...[...state.downloadSamples, ...state.uploadSamples].map(p => p.mbps), 0);
-        peakEl.textContent = trueMax > 0 ? `${formatSpeed(trueMax)} Mbps` : 'N/A';
+        const peak = Math.max(...state.downloadSamples.map(p => p.mbps), ...state.uploadSamples.map(p => p.mbps), 0);
+        peakEl.textContent = totalSamples ? formatSpeed(peak) + ' Mbps' : '—';
       }
 
       const pad = { top: 14, right: 14, bottom: 26, left: 46 };
@@ -675,14 +667,15 @@
         ctx.fillText(`${(maxTime * frac).toFixed(1)}s`, x, pad.top + plotH + 7);
       }
 
+      if (!allVisible.length) return;
       const mapX = t => pad.left + (t / maxTime) * plotW;
       const mapY = mbps => pad.top + plotH - (Math.min(mbps, maxSpeed) / maxSpeed) * plotH;
 
       if (dl.length > 0) {
-        drawSeries(dl, '#B5E48C', 'rgba(181, 228, 140, 0.12)', state.phase === 'download', false);
+        drawSeries(dl, '#8056d6', 'rgba(128, 86, 214, 0.13)', state.phase === 'download', false);
       }
       if (ul.length > 0) {
-        drawSeries(ul, '#A0A79F', 'rgba(160, 167, 159, 0.06)', state.phase === 'upload', true);
+        drawSeries(ul, '#318a7d', 'rgba(49, 138, 125, 0.08)', state.phase === 'upload', true);
       }
 
       if (hoverClientX !== null && hoverClientX >= pad.left && hoverClientX <= pad.left + plotW) {
@@ -861,8 +854,8 @@
       const xFor = i => pad.left + (i / (ordered.length - 1)) * plotW;
       const yFor = v => pad.top + plotH - (Math.max(0, v) / maxVal) * plotH;
 
-      drawLine(ordered.map(r => r.download ?? 0), '#B5E48C', false);
-      drawLine(ordered.map(r => r.upload ?? 0), '#A0A79F', true);
+      drawLine(ordered.map(r => r.download ?? 0), '#8056d6', false);
+      drawLine(ordered.map(r => r.upload ?? 0), '#318a7d', true);
 
       function drawLine(arr, color, isDashed) {
         ctx.beginPath();
@@ -1372,43 +1365,21 @@
   /* ========================================================================
      10. 7-Stage UI Orchestration
      ======================================================================== */
-  function updateStepper(activeStep) {
-    const stepper = document.getElementById('stage-stepper');
-    if (!stepper) return;
-
-    const activeIdx = STAGE_ORDER.indexOf(activeStep);
-    stepper.querySelectorAll('.step-item').forEach(item => {
-      const step = item.getAttribute('data-step');
-      const idx = STAGE_ORDER.indexOf(step);
-      item.classList.remove('active', 'done');
-      if (activeStep === 'done') {
-        item.classList.add('done');
-      } else if (activeIdx >= 0) {
-        if (idx < activeIdx) item.classList.add('done');
-        else if (idx === activeIdx) item.classList.add('active');
-      }
-    });
-  }
-
-  function setConsolePhase(phase, statusText, badgeText, progressPct, progressLabel, stepKey = null) {
+  function setConsolePhase(phase, statusText, progressPct, progressLabel) {
     state.phase = phase;
     const frame = document.getElementById('console-frame');
     const stage = document.getElementById('gauge-stage');
     const badge = document.getElementById('phase-badge');
-    const statusEl = document.getElementById('phase-status-text');
     const pill = document.getElementById('readout-mode-pill');
     const fill = document.getElementById('phase-progress-fill');
     const pStage = document.getElementById('progress-stage-label');
     const pPct = document.getElementById('progress-percent-label');
 
     if (frame) frame.setAttribute('data-state', phase);
-    if (badge) badge.textContent = badgeText;
-    if (statusEl) statusEl.textContent = statusText;
+    if (badge && badge.textContent !== statusText) badge.textContent = statusText;
     if (fill) fill.style.width = `${Math.max(0, Math.min(100, progressPct))}%`;
     if (pStage) pStage.textContent = progressLabel;
     if (pPct) pPct.textContent = `${Math.round(progressPct)}%`;
-
-    updateStepper(stepKey);
 
     if (stage) {
       stage.classList.remove('is-active', 'is-ping', 'is-completed');
@@ -1445,10 +1416,10 @@
     if (cancelBtn) cancelBtn.classList.toggle('hidden', !isRunning);
     if (runLabel) {
       runLabel.textContent = isRunning
-        ? 'Testing...'
+        ? 'Testing…'
         : state.phase === 'completed'
-          ? 'Retest'
-          : 'Start Test';
+          ? 'Test again'
+          : 'Start test';
     }
 
     updateNavbarConnectionStatus(isRunning ? 'testing' : null);
@@ -1467,13 +1438,13 @@
     setText('ping-value', '—');
     setText('jitter-value', '—');
     setText('jitter-unit', 'ms');
-    setText('download-desc', 'Ready to test');
-    setText('upload-desc', 'Ready to test');
+    setText('download-desc', 'Downstream speed');
+    setText('upload-desc', 'Upstream speed');
     setText('ping-desc', 'Round-trip latency');
-    setText('jitter-desc', 'RFC-1889 variance');
-    setText('loss-value', 'N/A');
+    setText('jitter-desc', 'Latency variation');
+    setText('loss-value', '—');
     setText('loss-unit', '');
-    setText('stability-value', 'N/A');
+    setText('stability-value', '—');
 
     state.downloadSamples = [];
     state.uploadSamples = [];
@@ -1491,6 +1462,7 @@
 
     hideError();
     resetMetricCards();
+    document.getElementById('results-dashboard')?.classList.add('hidden');
     toggleTestingControls(true);
     updateGauge(0, 'none', true);
 
@@ -1498,12 +1470,12 @@
 
     try {
       // STAGE 1: Initializing connection
-      setConsolePhase('init', 'Initializing connection...', 'Stage 1/7', 4, `Connecting to ${server.displayName}`, 'init');
+      setConsolePhase('init', 'Initializing connection...', 4, `Connecting to ${server.displayName}`);
       await initializeConnection(server, signal);
       await sleepWithSignal(180, signal);
 
       // STAGE 2: Measuring latency
-      setConsolePhase('ping', 'Measuring latency...', 'Stage 2/7', 10, 'Probing round-trip latency', 'ping');
+      setConsolePhase('ping', 'Measuring latency...', 10, 'Probing round-trip latency');
       document.getElementById('card-ping')?.classList.add('active');
       document.getElementById('ping-state-tag')?.classList.remove('hidden');
 
@@ -1511,7 +1483,7 @@
         setText('ping-value', p.avgRtt.toFixed(1));
         setText('ping-desc', `Probe ${p.probeIndex}/${p.totalProbes} (${p.latestRtt.toFixed(1)} ms)`);
         const pct = 10 + (p.probeIndex / p.totalProbes) * 12;
-        setConsolePhase('ping', 'Measuring latency...', 'Stage 2/7', pct, `Latency probe ${p.probeIndex}/${p.totalProbes}`, 'ping');
+        setConsolePhase('ping', 'Measuring latency...', pct, `Latency probe ${p.probeIndex}/${p.totalProbes}`);
       });
 
       document.getElementById('card-ping')?.classList.remove('active');
@@ -1521,7 +1493,7 @@
       setText('ping-desc', `Min ${pingStats.minPing.toFixed(1)} / Max ${pingStats.maxPing.toFixed(1)} ms`);
 
       // STAGE 3: Measuring jitter
-      setConsolePhase('jitter', 'Measuring jitter...', 'Stage 3/7', 24, 'Analyzing RTT variance', 'jitter');
+      setConsolePhase('jitter', 'Measuring jitter...', 24, 'Analyzing RTT variance');
       document.getElementById('card-jitter')?.classList.add('active');
       document.getElementById('jitter-state-tag')?.classList.remove('hidden');
       await sleepWithSignal(220, signal);
@@ -1543,7 +1515,7 @@
       document.getElementById('jitter-state-tag')?.classList.add('hidden');
 
       // STAGE 4: Testing download speed
-      setConsolePhase('download', 'Testing download speed...', 'Stage 4/7', 28, 'Streaming download payload', 'download');
+      setConsolePhase('download', 'Testing download speed...', 28, 'Streaming download payload');
       document.getElementById('card-download')?.classList.add('active');
       const dlTag = document.getElementById('download-state-tag');
       if (dlTag) {
@@ -1560,7 +1532,7 @@
         LiveChart.draw();
 
         const pct = 28 + p.progress * 34;
-        setConsolePhase('download', 'Testing download speed...', 'Stage 4/7', pct, `Download (${mode === 'multi' ? 'Multi' : 'Single'})`, 'download');
+        setConsolePhase('download', 'Testing download speed...', pct, `Download (${mode === 'multi' ? 'Multi' : 'Single'})`);
       });
 
       document.getElementById('card-download')?.classList.remove('active');
@@ -1573,7 +1545,7 @@
       await sleepWithSignal(320, signal);
 
       // STAGE 5: Testing upload speed
-      setConsolePhase('upload', 'Testing upload speed...', 'Stage 5/7', 64, 'Uploading test chunks', 'upload');
+      setConsolePhase('upload', 'Testing upload speed...', 64, 'Uploading test chunks');
       document.getElementById('card-upload')?.classList.add('active');
       const ulTag = document.getElementById('upload-state-tag');
       if (ulTag) {
@@ -1590,7 +1562,7 @@
         LiveChart.draw();
 
         const pct = 64 + p.progress * 30;
-        setConsolePhase('upload', 'Testing upload speed...', 'Stage 5/7', pct, `Upload (${mode === 'multi' ? 'Multi' : 'Single'})`, 'upload');
+        setConsolePhase('upload', 'Testing upload speed...', pct, `Upload (${mode === 'multi' ? 'Multi' : 'Single'})`);
       });
 
       document.getElementById('card-upload')?.classList.remove('active');
@@ -1600,7 +1572,7 @@
       setText('upload-desc', `${formatBytes(ulStats.totalBytes)} uploaded`);
 
       // STAGE 6: Calculating results
-      setConsolePhase('calc', 'Calculating results...', 'Stage 6/7', 96, 'Computing steady-state metrics', 'calc');
+      setConsolePhase('calc', 'Calculating results...', 96, 'Computing steady-state metrics');
       const stability = computeStabilityScore(pingStats, dlStats.buckets);
       if (stability) {
         setText('stability-value', `${stability.score}% · ${stability.label}`);
@@ -1637,7 +1609,7 @@
       saveHistoryResult(resultEntry);
 
       // STAGE 7: Displaying final results
-      setConsolePhase('completed', 'Final results ready', 'Complete', 100, `Completed in ${durationSec.toFixed(1)}s`, 'done');
+      setConsolePhase('completed', 'Final results ready', 100, `Completed in ${durationSec.toFixed(1)}s`);
       updateGauge(dlStats.mbps, 'down', dlStats.mbps > 1000);
 
       const speedNumEl = document.getElementById('speed-number');
@@ -1653,16 +1625,20 @@
       updateServerStatusBadge(server.id, true, pingStats.ping);
     } catch (err) {
       if (err.name === 'AbortError' || signal.aborted) {
-        setConsolePhase('cancelled', 'Benchmark stopped by user', 'Cancelled', 0, 'Stopped', null);
+        setConsolePhase('cancelled', 'Test stopped', 0, 'Stopped');
         updateGauge(0, 'none', false);
       } else {
         console.error('SpeedTest error:', err);
-        setConsolePhase('error', err.message || 'Benchmark failed', 'Error', 0, 'Failed', null);
+        setConsolePhase('error', 'Test interrupted', 0, 'Failed');
         updateGauge(0, 'none', false);
         showError(err.message || 'Unable to complete benchmark.', true);
         updateServerStatusBadge(server.id, false);
       }
     } finally {
+      document.querySelectorAll('.metric-tile.active').forEach(tile => {
+        tile.classList.remove('active');
+        tile.querySelector('.metric-badge')?.classList.add('hidden');
+      });
       state.activeAbortController = null;
       toggleTestingControls(false);
     }
@@ -1789,7 +1765,7 @@
   function buildSummaryText(res) {
     const quality = classifyConnectionQuality(res);
     return [
-      'SpeedTest Summary',
+      'Pulse speed test summary',
       `Rating: ${quality.label}`,
       `Download: ${formatSpeed(res.download)} Mbps (Peak: ${formatSpeed(res.downloadPeak)} Mbps)`,
       `Upload: ${formatSpeed(res.upload)} Mbps (Peak: ${formatSpeed(res.uploadPeak)} Mbps)`,
@@ -1820,7 +1796,7 @@
     const text = buildSummaryText(state.lastResult);
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'SpeedTest Session Summary', text });
+        await navigator.share({ title: 'Pulse speed test summary', text });
         return;
       } catch (err) {
         if (err.name === 'AbortError') return;
@@ -2186,6 +2162,7 @@
     lastFocusedBeforeModal = document.activeElement;
     populateSettingsModal();
     modal.classList.remove('hidden');
+    document.querySelectorAll('body > header, body > main, body > footer, .skip-link').forEach(el => { el.inert = true; });
     document.getElementById('close-settings-btn')?.focus();
   }
 
@@ -2193,6 +2170,7 @@
     const modal = document.getElementById('settings-modal');
     if (!modal) return;
     modal.classList.add('hidden');
+    document.querySelectorAll('body > header, body > main, body > footer, .skip-link').forEach(el => { el.inert = false; });
     if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
       lastFocusedBeforeModal.focus();
     }

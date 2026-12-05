@@ -1,6 +1,6 @@
-# SpeedTest — Precision Network Performance Platform
+# Pulse — Internet Speed Test
 
-A minimalist, production-grade internet speed benchmark platform built with pure **HTML5, CSS3, Vanilla JavaScript**, and an optional **Node.js / Express** local testing node. Designed with a deep obsidian-black, graphite, and electric green telemetry aesthetic.
+Pulse measures connection speed in the browser using HTML, CSS, and vanilla JavaScript, with an optional Node.js / Express local testing node. The dashboard combines a violet signal landscape, a live speedometer, and color-coded download, upload, ping, and jitter readings.
 
 ---
 
@@ -28,7 +28,9 @@ A minimalist, production-grade internet speed benchmark platform built with pure
 ```text
 speedtest-app/
 ├── index.html        # Semantic layout, navigation, gauge SVG, & modals
-├── style.css         # Obsidian / graphite / #A3E635 design system & responsive rules
+├── style.css         # Dashboard styles & responsive layouts
+├── landscape.js     # Canvas signal landscape
+├── pulse.svg        # App icon
 ├── script.js         # Benchmark engine, gauge physics, charts, diagnostics, & history
 ├── README.md         # Project documentation
 └── server/
