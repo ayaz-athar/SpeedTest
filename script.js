@@ -270,9 +270,20 @@
   /* ========================================================================
      5. Theme & Browser Environment Detection
      ======================================================================== */
-  function applyTheme() {
-    const theme = state.settings.highContrast ? 'high-contrast' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
+  const chartColors = {};
+  function refreshChartColors() {
+    const styles = getComputedStyle(document.documentElement);
+    chartColors.label = styles.getPropertyValue('--text-muted').trim();
+    chartColors.grid = styles.getPropertyValue('--border').trim();
+    chartColors.download = styles.getPropertyValue('--chart-download').trim();
+    chartColors.upload = styles.getPropertyValue('--chart-upload').trim();
+    LiveChart.draw();
+    HistoryChart.draw();
+  }
+
+  function applyContrast() {
+    document.documentElement.toggleAttribute('data-high-contrast', state.settings.highContrast);
+    refreshChartColors();
   }
 
   function detectBrowserInfo() {
@@ -648,11 +659,11 @@
         ctx.beginPath();
         ctx.moveTo(pad.left, y);
         ctx.lineTo(pad.left + plotW, y);
-        ctx.strokeStyle = 'rgba(111, 120, 111, 0.14)';
+        ctx.strokeStyle = chartColors.grid;
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.fillStyle = '#6F786F';
+        ctx.fillStyle = chartColors.label;
         ctx.textAlign = 'right';
         ctx.fillText(val >= 100 ? Math.round(val).toString() : val.toFixed(0), pad.left - 8, y);
       }
@@ -663,7 +674,7 @@
       for (let i = 0; i <= xSteps; i++) {
         const frac = i / xSteps;
         const x = pad.left + frac * plotW;
-        ctx.fillStyle = '#6F786F';
+        ctx.fillStyle = chartColors.label;
         ctx.fillText(`${(maxTime * frac).toFixed(1)}s`, x, pad.top + plotH + 7);
       }
 
@@ -672,10 +683,10 @@
       const mapY = mbps => pad.top + plotH - (Math.min(mbps, maxSpeed) / maxSpeed) * plotH;
 
       if (dl.length > 0) {
-        drawSeries(dl, '#8056d6', 'rgba(128, 86, 214, 0.13)', state.phase === 'download', false);
+        drawSeries(dl, chartColors.download, 'rgba(128, 86, 214, 0.13)', state.phase === 'download', false);
       }
       if (ul.length > 0) {
-        drawSeries(ul, '#318a7d', 'rgba(49, 138, 125, 0.08)', state.phase === 'upload', true);
+        drawSeries(ul, chartColors.upload, 'rgba(49, 138, 125, 0.08)', state.phase === 'upload', true);
       }
 
       if (hoverClientX !== null && hoverClientX >= pad.left && hoverClientX <= pad.left + plotW) {
@@ -686,7 +697,7 @@
         ctx.beginPath();
         ctx.moveTo(hoverClientX, pad.top);
         ctx.lineTo(hoverClientX, pad.top + plotH);
-        ctx.strokeStyle = 'rgba(240, 242, 237, 0.2)';
+        ctx.strokeStyle = chartColors.label;
         ctx.setLineDash([3, 3]);
         ctx.stroke();
         ctx.setLineDash([]);
@@ -843,10 +854,10 @@
         ctx.beginPath();
         ctx.moveTo(pad.left, y);
         ctx.lineTo(pad.left + plotW, y);
-        ctx.strokeStyle = 'rgba(111, 120, 111, 0.12)';
+        ctx.strokeStyle = chartColors.grid;
         ctx.stroke();
 
-        ctx.fillStyle = '#6F786F';
+        ctx.fillStyle = chartColors.label;
         ctx.textAlign = 'right';
         ctx.fillText(Math.round(maxVal * frac).toString(), pad.left - 8, y);
       }
@@ -854,8 +865,8 @@
       const xFor = i => pad.left + (i / (ordered.length - 1)) * plotW;
       const yFor = v => pad.top + plotH - (Math.max(0, v) / maxVal) * plotH;
 
-      drawLine(ordered.map(r => r.download ?? 0), '#8056d6', false);
-      drawLine(ordered.map(r => r.upload ?? 0), '#318a7d', true);
+      drawLine(ordered.map(r => r.download ?? 0), chartColors.download, false);
+      drawLine(ordered.map(r => r.upload ?? 0), chartColors.upload, true);
 
       function drawLine(arr, color, isDashed) {
         ctx.beginPath();
@@ -2206,7 +2217,7 @@
     };
 
     saveSettings();
-    applyTheme();
+    applyContrast();
     const limitSel = document.getElementById('history-limit-select');
     if (limitSel) limitSel.value = String(state.settings.historyLimit);
     renderHistory();
@@ -2271,7 +2282,8 @@
      15. Bootstrap
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
-    applyTheme();
+    applyContrast();
+    document.addEventListener('pulse-theme-change', refreshChartColors);
     initGaugeDial();
     updateGauge(0, 'none', true);
     LiveChart.init();
